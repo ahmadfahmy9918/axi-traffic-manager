@@ -1,0 +1,1329 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Mon Dec 14 22:00:27 2026
+| Host         : nova running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_timing -setup -max_paths 20 -nworst 1 -unique_pins -file baseline_143mhz_top20.rpt
+| Design       : atm_system_wrapper
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -0.257ns  (required time - arrival time)
+  Source:                 atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mar_complete_vec_ff_reg[7]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Destination:            atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/maw_fifow_push_1ff_reg/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            7.000ns  (clk_fpga_0 rise@7.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        7.070ns  (logic 2.235ns (31.614%)  route 4.835ns (68.386%))
+  Logic Levels:           9  (CARRY4=1 LUT2=1 LUT3=1 LUT4=1 LUT5=1 LUT6=4)
+  Clock Path Skew:        -0.060ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.734ns = ( 9.734 - 7.000 ) 
+    Source Clock Delay      (SCD):    3.024ns
+    Clock Pessimism Removal (CPR):    0.230ns
+  Clock Uncertainty:      0.111ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.210ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.730     3.024    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/s_axi_aclk
+    SLICE_X30Y27         FDRE                                         r  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mar_complete_vec_ff_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X30Y27         FDRE (Prop_fdre_C_Q)         0.518     3.542 r  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mar_complete_vec_ff_reg[7]/Q
+                         net (fo=1, routed)           0.819     4.361    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mar_complete_vec_ff[7]
+    SLICE_X27Y27         LUT6 (Prop_lut6_I0_O)        0.124     4.485 f  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[1]_i_4/O
+                         net (fo=1, routed)           0.639     5.124    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[1]_i_4_n_0
+    SLICE_X29Y27         LUT6 (Prop_lut6_I0_O)        0.124     5.248 f  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[1]_i_3/O
+                         net (fo=1, routed)           0.282     5.531    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[1]_i_3_n_0
+    SLICE_X31Y27         LUT2 (Prop_lut2_I1_O)        0.124     5.655 f  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[1]_i_2/O
+                         net (fo=5, routed)           0.318     5.972    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[1]_i_2_n_0
+    SLICE_X29Y27         LUT3 (Prop_lut3_I2_O)        0.124     6.096 r  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[4]_i_2/O
+                         net (fo=7, routed)           0.639     6.735    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[4]_i_2_n_0
+    SLICE_X29Y24         LUT4 (Prop_lut4_I2_O)        0.124     6.859 r  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[2]_i_1/O
+                         net (fo=2, routed)           0.678     7.538    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[2]_i_1_n_0
+    SLICE_X29Y25         LUT6 (Prop_lut6_I0_O)        0.124     7.662 r  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mr_done_ff_i_5/O
+                         net (fo=1, routed)           0.000     7.662    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mr_done_ff_i_5_n_0
+    SLICE_X29Y25         CARRY4 (Prop_carry4_S[0]_CO[2])
+                                                      0.536     8.198 r  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mr_done_ff_reg_i_2/CO[2]
+                         net (fo=3, routed)           0.484     8.681    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mr_done2
+    SLICE_X26Y25         LUT5 (Prop_lut5_I0_O)        0.313     8.994 f  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/datapath[3][0]_i_6/O
+                         net (fo=2, routed)           0.637     9.631    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/Maw_track/maw_fifow_push_1ff_reg_3
+    SLICE_X28Y24         LUT6 (Prop_lut6_I4_O)        0.124     9.755 r  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/Maw_track/maw_fifow_push_1ff_i_1_comp/O
+                         net (fo=1, routed)           0.338    10.094    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/Maw_track_n_10
+    SLICE_X26Y24         FDRE                                         r  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/maw_fifow_push_1ff_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      7.000     7.000 r  
+    PS7_X0Y0             PS7                          0.000     7.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088     8.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     8.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.555     9.734    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/s_axi_aclk
+    SLICE_X26Y24         FDRE                                         r  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/maw_fifow_push_1ff_reg/C
+                         clock pessimism              0.230     9.964    
+                         clock uncertainty           -0.111     9.853    
+    SLICE_X26Y24         FDRE (Setup_fdre_C_D)       -0.016     9.837    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/maw_fifow_push_1ff_reg
+  -------------------------------------------------------------------
+                         required time                          9.837    
+                         arrival time                         -10.094    
+  -------------------------------------------------------------------
+                         slack                                 -0.257    
+
+Slack (VIOLATED) :        -0.246ns  (required time - arrival time)
+  Source:                 atm_system_i/smartconnect_0/inst/s00_nodes/s00_aw_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_reg.doutb_reg_reg[6]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Destination:            atm_system_i/processing_system7_0/inst/PS7_i/SAXIHP0AWSIZE[1]
+                            (rising edge-triggered cell PS7 clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            7.000ns  (clk_fpga_0 rise@7.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        6.342ns  (logic 1.371ns (21.617%)  route 4.971ns (78.383%))
+  Logic Levels:           4  (LUT5=1 LUT6=3)
+  Clock Path Skew:        -0.109ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.825ns = ( 9.825 - 7.000 ) 
+    Source Clock Delay      (SCD):    3.049ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.111ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.210ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.755     3.049    atm_system_i/smartconnect_0/inst/s00_nodes/s00_aw_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst/clka
+    SLICE_X10Y40         FDRE                                         r  atm_system_i/smartconnect_0/inst/s00_nodes/s00_aw_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_reg.doutb_reg_reg[6]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X10Y40         FDRE (Prop_fdre_C_Q)         0.478     3.527 f  atm_system_i/smartconnect_0/inst/s00_nodes/s00_aw_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_reg.doutb_reg_reg[6]/Q
+                         net (fo=15, routed)          1.209     4.736    atm_system_i/smartconnect_0/inst/m00_exit_pipeline/m00_exit/inst/splitter_inst/gen_axi3.splitter_inst/s_axi_awlen[5]
+    SLICE_X8Y45          LUT5 (Prop_lut5_I1_O)        0.317     5.053 f  atm_system_i/smartconnect_0/inst/m00_exit_pipeline/m00_exit/inst/splitter_inst/gen_axi3.splitter_inst/m_axi_awlen[3]_INST_0_i_2/O
+                         net (fo=7, routed)           0.787     5.840    atm_system_i/smartconnect_0/inst/m00_exit_pipeline/m00_exit/inst/splitter_inst/gen_axi3.splitter_inst/aw_cmd_reg/M00_AXI_awlen[3]
+    SLICE_X11Y43         LUT6 (Prop_lut6_I2_O)        0.328     6.168 r  atm_system_i/smartconnect_0/inst/m00_exit_pipeline/m00_exit/inst/splitter_inst/gen_axi3.splitter_inst/aw_cmd_reg/m_axi_awlen[1]_INST_0/O
+                         net (fo=2, routed)           0.886     7.054    atm_system_i/smartconnect_0/inst/m00_exit_pipeline/m00_exit/inst/splitter_inst/gen_axi3.splitter_inst/aw_cmd_reg/m_axi_awlen[1]
+    SLICE_X10Y45         LUT6 (Prop_lut6_I0_O)        0.124     7.178 r  atm_system_i/smartconnect_0/inst/m00_exit_pipeline/m00_exit/inst/splitter_inst/gen_axi3.splitter_inst/aw_cmd_reg/m_axi_awsize[1]_INST_0_i_5/O
+                         net (fo=2, routed)           0.669     7.847    atm_system_i/smartconnect_0/inst/m00_exit_pipeline/m00_exit/inst/splitter_inst/gen_axi3.splitter_inst/aw_cmd_reg/m_axi_awsize[1]_INST_0_i_5_n_0
+    SLICE_X11Y45         LUT6 (Prop_lut6_I4_O)        0.124     7.971 r  atm_system_i/smartconnect_0/inst/m00_exit_pipeline/m00_exit/inst/splitter_inst/gen_axi3.splitter_inst/aw_cmd_reg/m_axi_awsize[1]_INST_0/O
+                         net (fo=1, routed)           1.420     9.391    atm_system_i/processing_system7_0/inst/S_AXI_HP0_AWSIZE[1]
+    PS7_X0Y0             PS7                                          r  atm_system_i/processing_system7_0/inst/PS7_i/SAXIHP0AWSIZE[1]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      7.000     7.000 r  
+    PS7_X0Y0             PS7                          0.000     7.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088     8.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     8.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.646     9.825    atm_system_i/processing_system7_0/inst/S_AXI_HP0_ACLK
+    PS7_X0Y0             PS7                                          r  atm_system_i/processing_system7_0/inst/PS7_i/SAXIHP0ACLK
+                         clock pessimism              0.115     9.940    
+                         clock uncertainty           -0.111     9.829    
+    PS7_X0Y0             PS7 (Setup_ps7_SAXIHP0ACLK_SAXIHP0AWSIZE[1])
+                                                     -0.684     9.145    atm_system_i/processing_system7_0/inst/PS7_i
+  -------------------------------------------------------------------
+                         required time                          9.145    
+                         arrival time                          -9.391    
+  -------------------------------------------------------------------
+                         slack                                 -0.246    
+
+Slack (VIOLATED) :        -0.168ns  (required time - arrival time)
+  Source:                 atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/headreg_ff_reg[70]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Destination:            atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.be_ff_reg[7]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            7.000ns  (clk_fpga_0 rise@7.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        7.105ns  (logic 1.697ns (23.884%)  route 5.408ns (76.116%))
+  Logic Levels:           6  (LUT3=1 LUT5=2 LUT6=3)
+  Clock Path Skew:        0.017ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.876ns = ( 9.876 - 7.000 ) 
+    Source Clock Delay      (SCD):    3.089ns
+    Clock Pessimism Removal (CPR):    0.230ns
+  Clock Uncertainty:      0.111ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.210ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.795     3.089    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/s_axi_aclk
+    SLICE_X92Y35         FDRE                                         r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/headreg_ff_reg[70]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X92Y35         FDRE (Prop_fdre_C_Q)         0.518     3.607 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/headreg_ff_reg[70]/Q
+                         net (fo=4, routed)           1.155     4.762    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/martrk_in_search_id[3]
+    SLICE_X96Y33         LUT6 (Prop_lut6_I0_O)        0.124     4.886 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/ATG_FF_0.wrap_mask_ff[9]_i_6__0/O
+                         net (fo=1, routed)           0.500     5.386    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/ATG_FF_0.wrap_mask_ff[9]_i_6__0_n_0
+    SLICE_X97Y33         LUT5 (Prop_lut5_I1_O)        0.124     5.510 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/ATG_FF_0.wrap_mask_ff[9]_i_4__0/O
+                         net (fo=39, routed)          1.021     6.531    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/mar_agen1_pop
+    SLICE_X107Y34        LUT5 (Prop_lut5_I0_O)        0.120     6.651 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.wrap_mask_ff[9]_i_2__3/O
+                         net (fo=95, routed)          1.134     7.786    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/mar_fifo1_pop
+    SLICE_X110Y38        LUT3 (Prop_lut3_I1_O)        0.355     8.141 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.size_ff[2]_i_1__2/O
+                         net (fo=11, routed)          0.961     9.101    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.size_ff[2]_i_1__2_n_0
+    SLICE_X110Y38        LUT6 (Prop_lut6_I1_O)        0.332     9.433 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.be_ff[7]_i_6/O
+                         net (fo=1, routed)           0.637    10.070    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/p_1_in0_in[7]
+    SLICE_X110Y35        LUT6 (Prop_lut6_I5_O)        0.124    10.194 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.be_ff[7]_i_1/O
+                         net (fo=1, routed)           0.000    10.194    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/be[7]
+    SLICE_X110Y35        FDRE                                         r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.be_ff_reg[7]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      7.000     7.000 r  
+    PS7_X0Y0             PS7                          0.000     7.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088     8.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     8.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.697     9.877    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/s_axi_aclk
+    SLICE_X110Y35        FDRE                                         r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.be_ff_reg[7]/C
+                         clock pessimism              0.230    10.106    
+                         clock uncertainty           -0.111     9.995    
+    SLICE_X110Y35        FDRE (Setup_fdre_C_D)        0.031    10.026    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.be_ff_reg[7]
+  -------------------------------------------------------------------
+                         required time                         10.026    
+                         arrival time                         -10.194    
+  -------------------------------------------------------------------
+                         slack                                 -0.168    
+
+Slack (VIOLATED) :        -0.130ns  (required time - arrival time)
+  Source:                 atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mar_track/id_arr2_ff_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Destination:            atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/reg_blk/reg2_err_ff_reg[17]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            7.000ns  (clk_fpga_0 rise@7.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        6.829ns  (logic 1.200ns (17.572%)  route 5.629ns (82.428%))
+  Logic Levels:           6  (LUT4=1 LUT5=3 LUT6=2)
+  Clock Path Skew:        -0.160ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.768ns = ( 9.768 - 7.000 ) 
+    Source Clock Delay      (SCD):    3.157ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Uncertainty:      0.111ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.210ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.863     3.157    atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mar_track/s_axi_aclk
+    SLICE_X106Y54        FDRE                                         r  atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mar_track/id_arr2_ff_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X106Y54        FDRE (Prop_fdre_C_Q)         0.456     3.613 r  atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mar_track/id_arr2_ff_reg[1]/Q
+                         net (fo=2, routed)           1.080     4.693    atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/id_arr2_ff[1]
+    SLICE_X102Y54        LUT6 (Prop_lut6_I4_O)        0.124     4.817 f  atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/ATG_FF_0.wrap_mask_ff[9]_i_5__1/O
+                         net (fo=1, routed)           0.847     5.664    atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/ATG_FF_0.wrap_mask_ff[9]_i_5__1_n_0
+    SLICE_X108Y56        LUT5 (Prop_lut5_I0_O)        0.124     5.788 f  atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/ATG_FF_0.wrap_mask_ff[9]_i_4__1/O
+                         net (fo=40, routed)          1.263     7.050    atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/mar_agen2_pop
+    SLICE_X111Y73        LUT4 (Prop_lut4_I0_O)        0.124     7.174 f  atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/reg2_err_ff[17]_i_8/O
+                         net (fo=1, routed)           0.706     7.881    atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/reg2_err_ff[17]_i_8_n_0
+    SLICE_X102Y73        LUT5 (Prop_lut5_I4_O)        0.124     8.005 r  atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/reg2_err_ff[17]_i_5/O
+                         net (fo=1, routed)           0.759     8.764    atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/reg2_err_ff[17]_i_5_n_0
+    SLICE_X95Y73         LUT6 (Prop_lut6_I5_O)        0.124     8.888 r  atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/reg2_err_ff[17]_i_2/O
+                         net (fo=1, routed)           0.470     9.358    atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/reg_blk/mr_fifo_out_resp_bad
+    SLICE_X92Y74         LUT5 (Prop_lut5_I3_O)        0.124     9.482 r  atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/reg_blk/reg2_err_ff[17]_i_1/O
+                         net (fo=1, routed)           0.504     9.986    atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/reg_blk/reg2_err_ff0[17]
+    SLICE_X92Y75         FDRE                                         r  atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/reg_blk/reg2_err_ff_reg[17]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      7.000     7.000 r  
+    PS7_X0Y0             PS7                          0.000     7.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088     8.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     8.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.589     9.768    atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/reg_blk/s_axi_aclk
+    SLICE_X92Y75         FDRE                                         r  atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/reg_blk/reg2_err_ff_reg[17]/C
+                         clock pessimism              0.229     9.997    
+                         clock uncertainty           -0.111     9.886    
+    SLICE_X92Y75         FDRE (Setup_fdre_C_D)       -0.030     9.856    atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/reg_blk/reg2_err_ff_reg[17]
+  -------------------------------------------------------------------
+                         required time                          9.856    
+                         arrival time                          -9.986    
+  -------------------------------------------------------------------
+                         slack                                 -0.130    
+
+Slack (VIOLATED) :        -0.103ns  (required time - arrival time)
+  Source:                 atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/headreg_ff_reg[70]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Destination:            atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.be_ff_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            7.000ns  (clk_fpga_0 rise@7.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        7.040ns  (logic 1.697ns (24.106%)  route 5.343ns (75.894%))
+  Logic Levels:           6  (LUT3=1 LUT5=2 LUT6=3)
+  Clock Path Skew:        0.019ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.878ns = ( 9.878 - 7.000 ) 
+    Source Clock Delay      (SCD):    3.089ns
+    Clock Pessimism Removal (CPR):    0.230ns
+  Clock Uncertainty:      0.111ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.210ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.795     3.089    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/s_axi_aclk
+    SLICE_X92Y35         FDRE                                         r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/headreg_ff_reg[70]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X92Y35         FDRE (Prop_fdre_C_Q)         0.518     3.607 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/headreg_ff_reg[70]/Q
+                         net (fo=4, routed)           1.155     4.762    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/martrk_in_search_id[3]
+    SLICE_X96Y33         LUT6 (Prop_lut6_I0_O)        0.124     4.886 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/ATG_FF_0.wrap_mask_ff[9]_i_6__0/O
+                         net (fo=1, routed)           0.500     5.386    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/ATG_FF_0.wrap_mask_ff[9]_i_6__0_n_0
+    SLICE_X97Y33         LUT5 (Prop_lut5_I1_O)        0.124     5.510 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/ATG_FF_0.wrap_mask_ff[9]_i_4__0/O
+                         net (fo=39, routed)          1.021     6.531    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/mar_agen1_pop
+    SLICE_X107Y34        LUT5 (Prop_lut5_I0_O)        0.120     6.651 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.wrap_mask_ff[9]_i_2__3/O
+                         net (fo=95, routed)          1.134     7.786    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/mar_fifo1_pop
+    SLICE_X110Y38        LUT3 (Prop_lut3_I1_O)        0.355     8.141 f  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.size_ff[2]_i_1__2/O
+                         net (fo=11, routed)          1.099     9.240    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.size_ff[2]_i_1__2_n_0
+    SLICE_X111Y38        LUT6 (Prop_lut6_I1_O)        0.332     9.572 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.be_ff[0]_i_2__1/O
+                         net (fo=1, routed)           0.433    10.005    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/be_notlast0[0]
+    SLICE_X111Y38        LUT6 (Prop_lut6_I3_O)        0.124    10.129 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.be_ff[0]_i_1__1/O
+                         net (fo=1, routed)           0.000    10.129    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/be[0]
+    SLICE_X111Y38        FDRE                                         r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.be_ff_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      7.000     7.000 r  
+    PS7_X0Y0             PS7                          0.000     7.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088     8.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     8.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.699     9.878    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/s_axi_aclk
+    SLICE_X111Y38        FDRE                                         r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.be_ff_reg[0]/C
+                         clock pessimism              0.230    10.108    
+                         clock uncertainty           -0.111     9.997    
+    SLICE_X111Y38        FDRE (Setup_fdre_C_D)        0.029    10.026    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.be_ff_reg[0]
+  -------------------------------------------------------------------
+                         required time                         10.026    
+                         arrival time                         -10.129    
+  -------------------------------------------------------------------
+                         slack                                 -0.103    
+
+Slack (VIOLATED) :        -0.070ns  (required time - arrival time)
+  Source:                 atm_system_i/smartconnect_0/inst/s00_nodes/s00_aw_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_reg.doutb_reg_reg[6]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Destination:            atm_system_i/processing_system7_0/inst/PS7_i/SAXIHP0AWSIZE[0]
+                            (rising edge-triggered cell PS7 clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            7.000ns  (clk_fpga_0 rise@7.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        6.167ns  (logic 1.371ns (22.232%)  route 4.796ns (77.768%))
+  Logic Levels:           4  (LUT5=1 LUT6=3)
+  Clock Path Skew:        -0.109ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.825ns = ( 9.825 - 7.000 ) 
+    Source Clock Delay      (SCD):    3.049ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.111ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.210ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.755     3.049    atm_system_i/smartconnect_0/inst/s00_nodes/s00_aw_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst/clka
+    SLICE_X10Y40         FDRE                                         r  atm_system_i/smartconnect_0/inst/s00_nodes/s00_aw_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_reg.doutb_reg_reg[6]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X10Y40         FDRE (Prop_fdre_C_Q)         0.478     3.527 f  atm_system_i/smartconnect_0/inst/s00_nodes/s00_aw_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_reg.doutb_reg_reg[6]/Q
+                         net (fo=15, routed)          1.209     4.736    atm_system_i/smartconnect_0/inst/m00_exit_pipeline/m00_exit/inst/splitter_inst/gen_axi3.splitter_inst/s_axi_awlen[5]
+    SLICE_X8Y45          LUT5 (Prop_lut5_I1_O)        0.317     5.053 f  atm_system_i/smartconnect_0/inst/m00_exit_pipeline/m00_exit/inst/splitter_inst/gen_axi3.splitter_inst/m_axi_awlen[3]_INST_0_i_2/O
+                         net (fo=7, routed)           0.787     5.840    atm_system_i/smartconnect_0/inst/m00_exit_pipeline/m00_exit/inst/splitter_inst/gen_axi3.splitter_inst/aw_cmd_reg/M00_AXI_awlen[3]
+    SLICE_X11Y43         LUT6 (Prop_lut6_I2_O)        0.328     6.168 r  atm_system_i/smartconnect_0/inst/m00_exit_pipeline/m00_exit/inst/splitter_inst/gen_axi3.splitter_inst/aw_cmd_reg/m_axi_awlen[1]_INST_0/O
+                         net (fo=2, routed)           0.886     7.054    atm_system_i/smartconnect_0/inst/m00_exit_pipeline/m00_exit/inst/splitter_inst/gen_axi3.splitter_inst/aw_cmd_reg/m_axi_awlen[1]
+    SLICE_X10Y45         LUT6 (Prop_lut6_I0_O)        0.124     7.178 r  atm_system_i/smartconnect_0/inst/m00_exit_pipeline/m00_exit/inst/splitter_inst/gen_axi3.splitter_inst/aw_cmd_reg/m_axi_awsize[1]_INST_0_i_5/O
+                         net (fo=2, routed)           0.667     7.845    atm_system_i/smartconnect_0/inst/m00_exit_pipeline/m00_exit/inst/splitter_inst/gen_axi3.splitter_inst/aw_cmd_reg/m_axi_awsize[1]_INST_0_i_5_n_0
+    SLICE_X11Y45         LUT6 (Prop_lut6_I4_O)        0.124     7.969 r  atm_system_i/smartconnect_0/inst/m00_exit_pipeline/m00_exit/inst/splitter_inst/gen_axi3.splitter_inst/aw_cmd_reg/m_axi_awsize[0]_INST_0/O
+                         net (fo=1, routed)           1.247     9.216    atm_system_i/processing_system7_0/inst/S_AXI_HP0_AWSIZE[0]
+    PS7_X0Y0             PS7                                          r  atm_system_i/processing_system7_0/inst/PS7_i/SAXIHP0AWSIZE[0]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      7.000     7.000 r  
+    PS7_X0Y0             PS7                          0.000     7.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088     8.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     8.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.646     9.825    atm_system_i/processing_system7_0/inst/S_AXI_HP0_ACLK
+    PS7_X0Y0             PS7                                          r  atm_system_i/processing_system7_0/inst/PS7_i/SAXIHP0ACLK
+                         clock pessimism              0.115     9.940    
+                         clock uncertainty           -0.111     9.829    
+    PS7_X0Y0             PS7 (Setup_ps7_SAXIHP0ACLK_SAXIHP0AWSIZE[0])
+                                                     -0.684     9.145    atm_system_i/processing_system7_0/inst/PS7_i
+  -------------------------------------------------------------------
+                         required time                          9.145    
+                         arrival time                          -9.216    
+  -------------------------------------------------------------------
+                         slack                                 -0.070    
+
+Slack (VIOLATED) :        -0.029ns  (required time - arrival time)
+  Source:                 atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mar_track/id_arr0_ff_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Destination:            atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mar_agen0/ATG_FF_0.be_ff_reg[7]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            7.000ns  (clk_fpga_0 rise@7.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        6.943ns  (logic 1.599ns (23.030%)  route 5.344ns (76.970%))
+  Logic Levels:           6  (LUT3=1 LUT5=3 LUT6=2)
+  Clock Path Skew:        -0.056ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.668ns = ( 9.668 - 7.000 ) 
+    Source Clock Delay      (SCD):    2.954ns
+    Clock Pessimism Removal (CPR):    0.230ns
+  Clock Uncertainty:      0.111ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.210ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.660     2.954    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mar_track/s_axi_aclk
+    SLICE_X44Y33         FDRE                                         r  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mar_track/id_arr0_ff_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X44Y33         FDRE (Prop_fdre_C_Q)         0.456     3.410 r  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mar_track/id_arr0_ff_reg[2]/Q
+                         net (fo=2, routed)           0.835     4.245    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/id_arr0_ff[2]
+    SLICE_X44Y33         LUT6 (Prop_lut6_I2_O)        0.124     4.369 r  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/ATG_FF_0.wrap_mask_ff[9]_i_6/O
+                         net (fo=3, routed)           1.133     5.502    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/ATG_FF_0.wrap_mask_ff[9]_i_6_n_0
+    SLICE_X31Y31         LUT5 (Prop_lut5_I3_O)        0.124     5.626 r  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/ATG_FF_0.wrap_mask_ff[9]_i_4/O
+                         net (fo=38, routed)          0.627     6.254    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mar_agen0/mar_agen0_pop
+    SLICE_X31Y33         LUT5 (Prop_lut5_I0_O)        0.118     6.372 r  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mar_agen0/ATG_FF_0.wrap_mask_ff[9]_i_2__2/O
+                         net (fo=93, routed)          0.859     7.231    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mar_agen0/mar_fifo0_pop
+    SLICE_X33Y34         LUT3 (Prop_lut3_I1_O)        0.321     7.552 r  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mar_agen0/ATG_FF_0.size_ff[1]_i_1__5/O
+                         net (fo=9, routed)           1.273     8.825    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mar_agen0/ATG_FF_0.size_ff[1]_i_1__5_n_0
+    SLICE_X36Y34         LUT6 (Prop_lut6_I2_O)        0.332     9.157 r  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mar_agen0/ATG_FF_0.be_ff[7]_i_5__2/O
+                         net (fo=1, routed)           0.616     9.773    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mar_agen0/p_1_in0_in[7]
+    SLICE_X36Y34         LUT5 (Prop_lut5_I4_O)        0.124     9.897 r  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mar_agen0/ATG_FF_0.be_ff[7]_i_1__2/O
+                         net (fo=1, routed)           0.000     9.897    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mar_agen0/be[7]
+    SLICE_X36Y34         FDRE                                         r  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mar_agen0/ATG_FF_0.be_ff_reg[7]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      7.000     7.000 r  
+    PS7_X0Y0             PS7                          0.000     7.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088     8.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     8.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.489     9.668    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mar_agen0/s_axi_aclk
+    SLICE_X36Y34         FDRE                                         r  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mar_agen0/ATG_FF_0.be_ff_reg[7]/C
+                         clock pessimism              0.230     9.898    
+                         clock uncertainty           -0.111     9.787    
+    SLICE_X36Y34         FDRE (Setup_fdre_C_D)        0.081     9.868    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mar_agen0/ATG_FF_0.be_ff_reg[7]
+  -------------------------------------------------------------------
+                         required time                          9.868    
+                         arrival time                          -9.897    
+  -------------------------------------------------------------------
+                         slack                                 -0.029    
+
+Slack (VIOLATED) :        -0.019ns  (required time - arrival time)
+  Source:                 atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/mwr_complete_ptr_ff_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Destination:            atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mar_fifo_push_ff_reg/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            7.000ns  (clk_fpga_0 rise@7.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        6.750ns  (logic 1.951ns (28.905%)  route 4.799ns (71.095%))
+  Logic Levels:           9  (CARRY4=1 LUT3=1 LUT5=1 LUT6=6)
+  Clock Path Skew:        -0.115ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.731ns = ( 9.731 - 7.000 ) 
+    Source Clock Delay      (SCD):    3.076ns
+    Clock Pessimism Removal (CPR):    0.230ns
+  Clock Uncertainty:      0.111ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.210ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.782     3.076    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/s_axi_aclk
+    SLICE_X93Y26         FDRE                                         r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/mwr_complete_ptr_ff_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X93Y26         FDRE (Prop_fdre_C_Q)         0.456     3.532 f  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/mwr_complete_ptr_ff_reg[2]/Q
+                         net (fo=33, routed)          0.957     4.489    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/mwr_complete_ptr_ff[2]
+    SLICE_X91Y27         LUT6 (Prop_lut6_I2_O)        0.124     4.613 f  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/mwr_complete_ptr_ff[1]_i_13/O
+                         net (fo=1, routed)           0.316     4.928    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/mwr_complete_ptr_ff[1]_i_13_n_0
+    SLICE_X93Y28         LUT6 (Prop_lut6_I5_O)        0.124     5.052 f  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/mwr_complete_ptr_ff[1]_i_7/O
+                         net (fo=1, routed)           0.593     5.646    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/mwr_complete_ptr_ff[1]_i_7_n_0
+    SLICE_X92Y26         LUT6 (Prop_lut6_I5_O)        0.124     5.770 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/mwr_complete_ptr_ff[1]_i_2/O
+                         net (fo=5, routed)           0.350     6.119    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/maw_disableincr_ff_reg_0
+    SLICE_X91Y26         LUT5 (Prop_lut5_I3_O)        0.124     6.243 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/mwr_complete_ptr_ff[7]_i_2/O
+                         net (fo=8, routed)           0.564     6.807    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/mwr_complete_ptr_ff[7]_i_2_n_0
+    SLICE_X91Y26         LUT6 (Prop_lut6_I1_O)        0.124     6.931 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/mw_done_ff_i_6/O
+                         net (fo=1, routed)           0.650     7.582    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/mw_done_ff_i_6_n_0
+    SLICE_X91Y25         LUT6 (Prop_lut6_I0_O)        0.124     7.706 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/mw_done_ff_i_3/O
+                         net (fo=1, routed)           0.000     7.706    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/mw_done_ff_i_3_n_0
+    SLICE_X91Y25         CARRY4 (Prop_carry4_S[2]_CO[2])
+                                                      0.314     8.020 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/mw_done_ff_reg_i_2/CO[2]
+                         net (fo=2, routed)           0.717     8.737    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/mw_done2
+    SLICE_X89Y28         LUT3 (Prop_lut3_I1_O)        0.313     9.050 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/datapath[3][0]_i_5/O
+                         net (fo=2, routed)           0.308     9.358    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mar_track/datapath[3][0]_i_5_n_0_alias
+    SLICE_X87Y29         LUT6 (Prop_lut6_I4_O)        0.124     9.482 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mar_track/datapath[3][0]_i_1__0_comp_1/O
+                         net (fo=3, routed)           0.344     9.826    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mar_track_n_10
+    SLICE_X87Y30         FDRE                                         r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mar_fifo_push_ff_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      7.000     7.000 r  
+    PS7_X0Y0             PS7                          0.000     7.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088     8.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     8.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.552     9.731    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/s_axi_aclk
+    SLICE_X87Y30         FDRE                                         r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mar_fifo_push_ff_reg/C
+                         clock pessimism              0.230     9.961    
+                         clock uncertainty           -0.111     9.850    
+    SLICE_X87Y30         FDRE (Setup_fdre_C_D)       -0.043     9.807    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mar_fifo_push_ff_reg
+  -------------------------------------------------------------------
+                         required time                          9.807    
+                         arrival time                          -9.826    
+  -------------------------------------------------------------------
+                         slack                                 -0.019    
+
+Slack (VIOLATED) :        -0.012ns  (required time - arrival time)
+  Source:                 atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/mwr_complete_ptr_ff_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Destination:            atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/marfifopush_regslice/datapath_reg[3][0]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            7.000ns  (clk_fpga_0 rise@7.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        6.801ns  (logic 2.429ns (35.716%)  route 4.372ns (64.284%))
+  Logic Levels:           8  (CARRY4=2 LUT3=2 LUT6=4)
+  Clock Path Skew:        -0.057ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.737ns = ( 9.736 - 7.000 ) 
+    Source Clock Delay      (SCD):    3.023ns
+    Clock Pessimism Removal (CPR):    0.230ns
+  Clock Uncertainty:      0.111ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.210ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.729     3.023    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/s_axi_aclk
+    SLICE_X25Y25         FDRE                                         r  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/mwr_complete_ptr_ff_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X25Y25         FDRE (Prop_fdre_C_Q)         0.456     3.479 r  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/mwr_complete_ptr_ff_reg[0]/Q
+                         net (fo=33, routed)          1.196     4.675    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/mwr_complete_ptr_ff[0]
+    SLICE_X25Y22         LUT6 (Prop_lut6_I1_O)        0.124     4.799 r  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/mwr_complete_ptr_ff[8]_i_6/O
+                         net (fo=1, routed)           0.000     4.799    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/mwr_complete_ptr_ff[8]_i_6_n_0
+    SLICE_X25Y22         CARRY4 (Prop_carry4_S[0]_CO[2])
+                                                      0.536     5.335 f  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/mwr_complete_ptr_ff_reg[8]_i_3/CO[2]
+                         net (fo=12, routed)          0.560     5.895    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/CO[0]
+    SLICE_X24Y22         LUT3 (Prop_lut3_I0_O)        0.313     6.208 r  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/mw_done_ff_i_11/O
+                         net (fo=1, routed)           0.732     6.940    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/mw_done_ff_i_11_n_0
+    SLICE_X27Y24         LUT6 (Prop_lut6_I0_O)        0.124     7.064 r  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/mw_done_ff_i_8/O
+                         net (fo=1, routed)           0.590     7.654    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/mw_done_ff_i_8_n_0
+    SLICE_X26Y23         LUT6 (Prop_lut6_I5_O)        0.124     7.778 r  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/mw_done_ff_i_3/O
+                         net (fo=1, routed)           0.000     7.778    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/mw_done_ff_i_3_n_0
+    SLICE_X26Y23         CARRY4 (Prop_carry4_S[2]_CO[2])
+                                                      0.318     8.096 r  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/mw_done_ff_reg_i_2/CO[2]
+                         net (fo=2, routed)           0.418     8.514    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/mw_done2
+    SLICE_X25Y23         LUT3 (Prop_lut3_I1_O)        0.310     8.824 r  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/datapath[3][0]_i_5/O
+                         net (fo=2, routed)           0.529     9.354    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mar_track/datapath[3][0]_i_5_n_0_alias
+    SLICE_X31Y26         LUT6 (Prop_lut6_I4_O)        0.124     9.478 r  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mar_track/datapath[3][0]_i_1__0_comp_1/O
+                         net (fo=3, routed)           0.346     9.824    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/marfifopush_regslice/datapath_reg[3][0]_0
+    SLICE_X31Y27         FDRE                                         r  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/marfifopush_regslice/datapath_reg[3][0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      7.000     7.000 r  
+    PS7_X0Y0             PS7                          0.000     7.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088     8.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     8.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.557     9.736    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/marfifopush_regslice/s_axi_aclk
+    SLICE_X31Y27         FDRE                                         r  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/marfifopush_regslice/datapath_reg[3][0]/C
+                         clock pessimism              0.230     9.966    
+                         clock uncertainty           -0.111     9.855    
+    SLICE_X31Y27         FDRE (Setup_fdre_C_D)       -0.043     9.812    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/marfifopush_regslice/datapath_reg[3][0]
+  -------------------------------------------------------------------
+                         required time                          9.812    
+                         arrival time                          -9.824    
+  -------------------------------------------------------------------
+                         slack                                 -0.012    
+
+Slack (VIOLATED) :        -0.006ns  (required time - arrival time)
+  Source:                 atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mar_complete_vec_ff_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Destination:            atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mr_done_ff_reg/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            7.000ns  (clk_fpga_0 rise@7.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        6.800ns  (logic 2.084ns (30.645%)  route 4.716ns (69.355%))
+  Logic Levels:           8  (CARRY4=1 LUT2=1 LUT3=1 LUT4=1 LUT6=4)
+  Clock Path Skew:        -0.064ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.790ns = ( 9.790 - 7.000 ) 
+    Source Clock Delay      (SCD):    3.084ns
+    Clock Pessimism Removal (CPR):    0.230ns
+  Clock Uncertainty:      0.111ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.210ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.790     3.084    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/s_axi_aclk
+    SLICE_X97Y30         FDRE                                         r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mar_complete_vec_ff_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X97Y30         FDRE (Prop_fdre_C_Q)         0.456     3.540 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mar_complete_vec_ff_reg[3]/Q
+                         net (fo=1, routed)           1.093     4.633    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mar_complete_vec_ff[3]
+    SLICE_X97Y30         LUT6 (Prop_lut6_I2_O)        0.124     4.757 f  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[1]_i_5/O
+                         net (fo=1, routed)           0.801     5.558    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[1]_i_5_n_0
+    SLICE_X95Y30         LUT6 (Prop_lut6_I1_O)        0.124     5.682 f  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[1]_i_3/O
+                         net (fo=1, routed)           0.154     5.836    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[1]_i_3_n_0
+    SLICE_X95Y30         LUT2 (Prop_lut2_I1_O)        0.124     5.960 f  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[1]_i_2/O
+                         net (fo=5, routed)           0.386     6.346    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[1]_i_2_n_0
+    SLICE_X94Y30         LUT3 (Prop_lut3_I2_O)        0.124     6.470 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[4]_i_2/O
+                         net (fo=7, routed)           0.353     6.823    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[4]_i_2_n_0
+    SLICE_X94Y29         LUT6 (Prop_lut6_I2_O)        0.124     6.947 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[4]_i_1/O
+                         net (fo=2, routed)           0.742     7.689    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[4]_i_1_n_0
+    SLICE_X94Y28         LUT6 (Prop_lut6_I3_O)        0.124     7.813 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mr_done_ff_i_4/O
+                         net (fo=1, routed)           0.000     7.813    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mr_done_ff_i_4_n_0
+    SLICE_X94Y28         CARRY4 (Prop_carry4_S[1]_CO[2])
+                                                      0.574     8.387 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mr_done_ff_reg_i_2/CO[2]
+                         net (fo=3, routed)           0.673     9.060    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mr_done2
+    SLICE_X92Y28         LUT4 (Prop_lut4_I3_O)        0.310     9.370 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mr_done_ff_i_1/O
+                         net (fo=1, routed)           0.514     9.884    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mr_done
+    SLICE_X92Y29         FDRE                                         r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mr_done_ff_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      7.000     7.000 r  
+    PS7_X0Y0             PS7                          0.000     7.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088     8.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     8.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.611     9.790    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/s_axi_aclk
+    SLICE_X92Y29         FDRE                                         r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mr_done_ff_reg/C
+                         clock pessimism              0.230    10.020    
+                         clock uncertainty           -0.111     9.909    
+    SLICE_X92Y29         FDRE (Setup_fdre_C_D)       -0.031     9.878    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mr_done_ff_reg
+  -------------------------------------------------------------------
+                         required time                          9.878    
+                         arrival time                          -9.884    
+  -------------------------------------------------------------------
+                         slack                                 -0.006    
+
+Slack (MET) :             0.017ns  (required time - arrival time)
+  Source:                 atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mar_complete_vec_ff_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Destination:            atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/maw_cnt_do_dec_ff_reg/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            7.000ns  (clk_fpga_0 rise@7.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        6.834ns  (logic 2.332ns (34.121%)  route 4.502ns (65.879%))
+  Logic Levels:           10  (CARRY4=1 LUT2=1 LUT3=1 LUT4=1 LUT5=1 LUT6=5)
+  Clock Path Skew:        -0.067ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.787ns = ( 9.788 - 7.000 ) 
+    Source Clock Delay      (SCD):    3.084ns
+    Clock Pessimism Removal (CPR):    0.230ns
+  Clock Uncertainty:      0.111ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.210ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.790     3.084    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/s_axi_aclk
+    SLICE_X97Y30         FDRE                                         r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mar_complete_vec_ff_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X97Y30         FDRE (Prop_fdre_C_Q)         0.456     3.540 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mar_complete_vec_ff_reg[3]/Q
+                         net (fo=1, routed)           1.093     4.633    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mar_complete_vec_ff[3]
+    SLICE_X97Y30         LUT6 (Prop_lut6_I2_O)        0.124     4.757 f  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[1]_i_5/O
+                         net (fo=1, routed)           0.801     5.558    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[1]_i_5_n_0
+    SLICE_X95Y30         LUT6 (Prop_lut6_I1_O)        0.124     5.682 f  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[1]_i_3/O
+                         net (fo=1, routed)           0.154     5.836    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[1]_i_3_n_0
+    SLICE_X95Y30         LUT2 (Prop_lut2_I1_O)        0.124     5.960 f  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[1]_i_2/O
+                         net (fo=5, routed)           0.386     6.346    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[1]_i_2_n_0
+    SLICE_X94Y30         LUT3 (Prop_lut3_I2_O)        0.124     6.470 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[4]_i_2/O
+                         net (fo=7, routed)           0.353     6.823    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[4]_i_2_n_0
+    SLICE_X94Y29         LUT6 (Prop_lut6_I2_O)        0.124     6.947 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[4]_i_1/O
+                         net (fo=2, routed)           0.742     7.689    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[4]_i_1_n_0
+    SLICE_X94Y28         LUT6 (Prop_lut6_I3_O)        0.124     7.813 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mr_done_ff_i_4/O
+                         net (fo=1, routed)           0.000     7.813    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mr_done_ff_i_4_n_0
+    SLICE_X94Y28         CARRY4 (Prop_carry4_S[1]_CO[2])
+                                                      0.574     8.387 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mr_done_ff_reg_i_2/CO[2]
+                         net (fo=3, routed)           0.347     8.734    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mr_done2
+    SLICE_X93Y28         LUT5 (Prop_lut5_I0_O)        0.310     9.044 f  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/datapath[3][0]_i_6/O
+                         net (fo=1, routed)           0.298     9.342    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/Maw_track/maw_fifow_push_1ff_reg_3
+    SLICE_X91Y28         LUT4 (Prop_lut4_I1_O)        0.124     9.466 f  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/Maw_track/datapath[3][0]_i_2/O
+                         net (fo=2, routed)           0.329     9.794    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/ATG_M_W_OOO_F_YES.Maw_fifo2/maw_cnt_do_dec_ff_reg_3
+    SLICE_X93Y27         LUT6 (Prop_lut6_I5_O)        0.124     9.918 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/ATG_M_W_OOO_F_YES.Maw_fifo2/maw_cnt_do_dec_ff_i_1/O
+                         net (fo=1, routed)           0.000     9.918    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/ATG_M_W_OOO_F_YES.Maw_fifo2_n_10
+    SLICE_X93Y27         FDRE                                         r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/maw_cnt_do_dec_ff_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      7.000     7.000 r  
+    PS7_X0Y0             PS7                          0.000     7.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088     8.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     8.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.608     9.788    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/s_axi_aclk
+    SLICE_X93Y27         FDRE                                         r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/maw_cnt_do_dec_ff_reg/C
+                         clock pessimism              0.230    10.017    
+                         clock uncertainty           -0.111     9.906    
+    SLICE_X93Y27         FDRE (Setup_fdre_C_D)        0.029     9.935    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/maw_cnt_do_dec_ff_reg
+  -------------------------------------------------------------------
+                         required time                          9.935    
+                         arrival time                          -9.918    
+  -------------------------------------------------------------------
+                         slack                                  0.017    
+
+Slack (MET) :             0.022ns  (required time - arrival time)
+  Source:                 atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/headreg_ff_reg[70]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Destination:            atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.be_ff_reg[4]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            7.000ns  (clk_fpga_0 rise@7.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        6.964ns  (logic 1.697ns (24.370%)  route 5.267ns (75.631%))
+  Logic Levels:           6  (LUT3=1 LUT5=2 LUT6=3)
+  Clock Path Skew:        0.017ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.876ns = ( 9.876 - 7.000 ) 
+    Source Clock Delay      (SCD):    3.089ns
+    Clock Pessimism Removal (CPR):    0.230ns
+  Clock Uncertainty:      0.111ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.210ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.795     3.089    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/s_axi_aclk
+    SLICE_X92Y35         FDRE                                         r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/headreg_ff_reg[70]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X92Y35         FDRE (Prop_fdre_C_Q)         0.518     3.607 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/headreg_ff_reg[70]/Q
+                         net (fo=4, routed)           1.155     4.762    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/martrk_in_search_id[3]
+    SLICE_X96Y33         LUT6 (Prop_lut6_I0_O)        0.124     4.886 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/ATG_FF_0.wrap_mask_ff[9]_i_6__0/O
+                         net (fo=1, routed)           0.500     5.386    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/ATG_FF_0.wrap_mask_ff[9]_i_6__0_n_0
+    SLICE_X97Y33         LUT5 (Prop_lut5_I1_O)        0.124     5.510 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/ATG_FF_0.wrap_mask_ff[9]_i_4__0/O
+                         net (fo=39, routed)          1.021     6.531    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/mar_agen1_pop
+    SLICE_X107Y34        LUT5 (Prop_lut5_I0_O)        0.120     6.651 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.wrap_mask_ff[9]_i_2__3/O
+                         net (fo=95, routed)          1.134     7.786    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/mar_fifo1_pop
+    SLICE_X110Y38        LUT3 (Prop_lut3_I1_O)        0.355     8.141 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.size_ff[2]_i_1__2/O
+                         net (fo=11, routed)          0.892     9.033    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.size_ff[2]_i_1__2_n_0
+    SLICE_X113Y38        LUT6 (Prop_lut6_I1_O)        0.332     9.365 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.be_ff[4]_i_2__0/O
+                         net (fo=1, routed)           0.564     9.929    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/p_1_in0_in[4]
+    SLICE_X112Y35        LUT6 (Prop_lut6_I5_O)        0.124    10.053 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.be_ff[4]_i_1/O
+                         net (fo=1, routed)           0.000    10.053    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/be[4]
+    SLICE_X112Y35        FDRE                                         r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.be_ff_reg[4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      7.000     7.000 r  
+    PS7_X0Y0             PS7                          0.000     7.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088     8.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     8.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.697     9.877    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/s_axi_aclk
+    SLICE_X112Y35        FDRE                                         r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.be_ff_reg[4]/C
+                         clock pessimism              0.230    10.106    
+                         clock uncertainty           -0.111     9.995    
+    SLICE_X112Y35        FDRE (Setup_fdre_C_D)        0.079    10.074    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.be_ff_reg[4]
+  -------------------------------------------------------------------
+                         required time                         10.074    
+                         arrival time                         -10.053    
+  -------------------------------------------------------------------
+                         slack                                  0.022    
+
+Slack (MET) :             0.047ns  (required time - arrival time)
+  Source:                 atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/headreg_ff_reg[70]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Destination:            atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen2/ATG_FF_0.be_ff_reg[7]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            7.000ns  (clk_fpga_0 rise@7.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        6.890ns  (logic 1.697ns (24.630%)  route 5.193ns (75.370%))
+  Logic Levels:           6  (LUT3=1 LUT5=2 LUT6=3)
+  Clock Path Skew:        0.017ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.876ns = ( 9.876 - 7.000 ) 
+    Source Clock Delay      (SCD):    3.089ns
+    Clock Pessimism Removal (CPR):    0.230ns
+  Clock Uncertainty:      0.111ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.210ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.795     3.089    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/s_axi_aclk
+    SLICE_X92Y35         FDRE                                         r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/headreg_ff_reg[70]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X92Y35         FDRE (Prop_fdre_C_Q)         0.518     3.607 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/headreg_ff_reg[70]/Q
+                         net (fo=4, routed)           1.012     4.619    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/martrk_in_search_id[3]
+    SLICE_X96Y35         LUT6 (Prop_lut6_I0_O)        0.124     4.743 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/ATG_FF_0.wrap_mask_ff[9]_i_6__1/O
+                         net (fo=1, routed)           0.407     5.150    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/ATG_FF_0.wrap_mask_ff[9]_i_6__1_n_0
+    SLICE_X97Y35         LUT5 (Prop_lut5_I1_O)        0.124     5.274 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/ATG_FF_0.wrap_mask_ff[9]_i_4__1/O
+                         net (fo=40, routed)          1.194     6.468    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen2/mar_agen2_pop
+    SLICE_X109Y36        LUT5 (Prop_lut5_I0_O)        0.120     6.588 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen2/ATG_FF_0.wrap_mask_ff[9]_i_2__4/O
+                         net (fo=95, routed)          0.939     7.527    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen2/mar_fifo2_pop
+    SLICE_X111Y39        LUT3 (Prop_lut3_I1_O)        0.355     7.882 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen2/ATG_FF_0.size_ff[2]_i_1__3/O
+                         net (fo=11, routed)          1.234     9.116    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen2/ATG_FF_0.size_ff[2]_i_1__3_n_0
+    SLICE_X113Y35        LUT6 (Prop_lut6_I1_O)        0.332     9.448 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen2/ATG_FF_0.be_ff[7]_i_6__0/O
+                         net (fo=1, routed)           0.407     9.855    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen2/p_1_in0_in[7]
+    SLICE_X113Y35        LUT6 (Prop_lut6_I5_O)        0.124     9.979 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen2/ATG_FF_0.be_ff[7]_i_1__0/O
+                         net (fo=1, routed)           0.000     9.979    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen2/be[7]
+    SLICE_X113Y35        FDRE                                         r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen2/ATG_FF_0.be_ff_reg[7]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      7.000     7.000 r  
+    PS7_X0Y0             PS7                          0.000     7.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088     8.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     8.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.697     9.877    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen2/s_axi_aclk
+    SLICE_X113Y35        FDRE                                         r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen2/ATG_FF_0.be_ff_reg[7]/C
+                         clock pessimism              0.230    10.106    
+                         clock uncertainty           -0.111     9.995    
+    SLICE_X113Y35        FDRE (Setup_fdre_C_D)        0.031    10.026    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen2/ATG_FF_0.be_ff_reg[7]
+  -------------------------------------------------------------------
+                         required time                         10.026    
+                         arrival time                          -9.979    
+  -------------------------------------------------------------------
+                         slack                                  0.047    
+
+Slack (MET) :             0.049ns  (required time - arrival time)
+  Source:                 atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mar_complete_vec_ff_reg[7]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Destination:            atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/maw_cnt_do_dec_ff_reg/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            7.000ns  (clk_fpga_0 rise@7.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        6.813ns  (logic 2.359ns (34.624%)  route 4.454ns (65.376%))
+  Logic Levels:           10  (CARRY4=1 LUT2=1 LUT3=1 LUT4=2 LUT5=1 LUT6=4)
+  Clock Path Skew:        -0.058ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.736ns = ( 9.736 - 7.000 ) 
+    Source Clock Delay      (SCD):    3.024ns
+    Clock Pessimism Removal (CPR):    0.230ns
+  Clock Uncertainty:      0.111ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.210ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.730     3.024    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/s_axi_aclk
+    SLICE_X30Y27         FDRE                                         r  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mar_complete_vec_ff_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X30Y27         FDRE (Prop_fdre_C_Q)         0.518     3.542 r  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mar_complete_vec_ff_reg[7]/Q
+                         net (fo=1, routed)           0.819     4.361    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mar_complete_vec_ff[7]
+    SLICE_X27Y27         LUT6 (Prop_lut6_I0_O)        0.124     4.485 f  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[1]_i_4/O
+                         net (fo=1, routed)           0.639     5.124    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[1]_i_4_n_0
+    SLICE_X29Y27         LUT6 (Prop_lut6_I0_O)        0.124     5.248 f  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[1]_i_3/O
+                         net (fo=1, routed)           0.282     5.531    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[1]_i_3_n_0
+    SLICE_X31Y27         LUT2 (Prop_lut2_I1_O)        0.124     5.655 f  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[1]_i_2/O
+                         net (fo=5, routed)           0.318     5.972    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[1]_i_2_n_0
+    SLICE_X29Y27         LUT3 (Prop_lut3_I2_O)        0.124     6.096 r  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[4]_i_2/O
+                         net (fo=7, routed)           0.639     6.735    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[4]_i_2_n_0
+    SLICE_X29Y24         LUT4 (Prop_lut4_I2_O)        0.124     6.859 r  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[2]_i_1/O
+                         net (fo=2, routed)           0.678     7.538    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[2]_i_1_n_0
+    SLICE_X29Y25         LUT6 (Prop_lut6_I0_O)        0.124     7.662 r  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mr_done_ff_i_5/O
+                         net (fo=1, routed)           0.000     7.662    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mr_done_ff_i_5_n_0
+    SLICE_X29Y25         CARRY4 (Prop_carry4_S[0]_CO[2])
+                                                      0.536     8.198 r  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mr_done_ff_reg_i_2/CO[2]
+                         net (fo=3, routed)           0.484     8.681    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mr_done2
+    SLICE_X26Y25         LUT5 (Prop_lut5_I0_O)        0.313     8.994 f  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/datapath[3][0]_i_6/O
+                         net (fo=2, routed)           0.173     9.167    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/Maw_track/maw_fifow_push_1ff_reg_3
+    SLICE_X26Y25         LUT4 (Prop_lut4_I1_O)        0.124     9.291 f  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/Maw_track/datapath[3][0]_i_2/O
+                         net (fo=1, routed)           0.422     9.713    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/ATG_M_W_OOO_F_YES.Maw_fifo2/maw_cnt_do_dec_ff_reg_3
+    SLICE_X25Y26         LUT6 (Prop_lut6_I5_O)        0.124     9.837 r  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/ATG_M_W_OOO_F_YES.Maw_fifo2/maw_cnt_do_dec_ff_i_1/O
+                         net (fo=1, routed)           0.000     9.837    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/ATG_M_W_OOO_F_YES.Maw_fifo2_n_10
+    SLICE_X25Y26         FDRE                                         r  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/maw_cnt_do_dec_ff_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      7.000     7.000 r  
+    PS7_X0Y0             PS7                          0.000     7.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088     8.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     8.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.557     9.736    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/s_axi_aclk
+    SLICE_X25Y26         FDRE                                         r  atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/maw_cnt_do_dec_ff_reg/C
+                         clock pessimism              0.230     9.966    
+                         clock uncertainty           -0.111     9.855    
+    SLICE_X25Y26         FDRE (Setup_fdre_C_D)        0.031     9.886    atm_system_i/axi_traffic_gen_1/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/maw_cnt_do_dec_ff_reg
+  -------------------------------------------------------------------
+                         required time                          9.886    
+                         arrival time                          -9.837    
+  -------------------------------------------------------------------
+                         slack                                  0.049    
+
+Slack (MET) :             0.060ns  (required time - arrival time)
+  Source:                 atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mar_track/id_arr2_ff_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Destination:            atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen2/ATG_FF_0.be_ff_reg[6]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            7.000ns  (clk_fpga_0 rise@7.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        6.796ns  (logic 1.436ns (21.130%)  route 5.360ns (78.870%))
+  Logic Levels:           6  (LUT5=2 LUT6=4)
+  Clock Path Skew:        -0.064ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.864ns = ( 9.864 - 7.000 ) 
+    Source Clock Delay      (SCD):    3.157ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Uncertainty:      0.111ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.210ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.863     3.157    atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mar_track/s_axi_aclk
+    SLICE_X106Y54        FDRE                                         r  atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mar_track/id_arr2_ff_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X106Y54        FDRE (Prop_fdre_C_Q)         0.456     3.613 r  atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mar_track/id_arr2_ff_reg[1]/Q
+                         net (fo=2, routed)           1.080     4.693    atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/id_arr2_ff[1]
+    SLICE_X102Y54        LUT6 (Prop_lut6_I4_O)        0.124     4.817 r  atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/ATG_FF_0.wrap_mask_ff[9]_i_5__1/O
+                         net (fo=1, routed)           0.847     5.664    atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/ATG_FF_0.wrap_mask_ff[9]_i_5__1_n_0
+    SLICE_X108Y56        LUT5 (Prop_lut5_I0_O)        0.124     5.788 r  atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/ATG_FF_0.wrap_mask_ff[9]_i_4__1/O
+                         net (fo=40, routed)          0.746     6.534    atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen2/mar_agen2_pop
+    SLICE_X108Y58        LUT5 (Prop_lut5_I0_O)        0.153     6.687 r  atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen2/ATG_FF_0.wrap_mask_ff[9]_i_2__4/O
+                         net (fo=95, routed)          1.150     7.836    atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen2/mar_fifo2_pop
+    SLICE_X111Y66        LUT6 (Prop_lut6_I4_O)        0.331     8.167 r  atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen2/ATG_FF_0.addr_ff[1]_i_1__2/O
+                         net (fo=10, routed)          0.871     9.038    atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen2/ATG_FF_0.addr_ff[1]_i_1__2_n_0
+    SLICE_X110Y57        LUT6 (Prop_lut6_I4_O)        0.124     9.162 r  atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen2/ATG_FF_0.be_ff[6]_i_2__1/O
+                         net (fo=1, routed)           0.667     9.829    atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen2/p_1_in0_in[6]
+    SLICE_X110Y57        LUT6 (Prop_lut6_I5_O)        0.124     9.953 r  atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen2/ATG_FF_0.be_ff[6]_i_1__0/O
+                         net (fo=1, routed)           0.000     9.953    atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen2/be[6]
+    SLICE_X110Y57        FDRE                                         r  atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen2/ATG_FF_0.be_ff_reg[6]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      7.000     7.000 r  
+    PS7_X0Y0             PS7                          0.000     7.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088     8.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     8.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.685     9.864    atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen2/s_axi_aclk
+    SLICE_X110Y57        FDRE                                         r  atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen2/ATG_FF_0.be_ff_reg[6]/C
+                         clock pessimism              0.229    10.093    
+                         clock uncertainty           -0.111     9.982    
+    SLICE_X110Y57        FDRE (Setup_fdre_C_D)        0.031    10.013    atm_system_i/axi_traffic_gen_2/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen2/ATG_FF_0.be_ff_reg[6]
+  -------------------------------------------------------------------
+                         required time                         10.013    
+                         arrival time                          -9.953    
+  -------------------------------------------------------------------
+                         slack                                  0.060    
+
+Slack (MET) :             0.082ns  (required time - arrival time)
+  Source:                 atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mar_complete_vec_ff_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Destination:            atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/maw_fifow_push_1ff_reg/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            7.000ns  (clk_fpga_0 rise@7.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        6.821ns  (logic 2.332ns (34.186%)  route 4.489ns (65.814%))
+  Logic Levels:           10  (CARRY4=1 LUT2=1 LUT3=1 LUT4=1 LUT5=1 LUT6=5)
+  Clock Path Skew:        -0.067ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.787ns = ( 9.788 - 7.000 ) 
+    Source Clock Delay      (SCD):    3.084ns
+    Clock Pessimism Removal (CPR):    0.230ns
+  Clock Uncertainty:      0.111ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.210ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.790     3.084    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/s_axi_aclk
+    SLICE_X97Y30         FDRE                                         r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mar_complete_vec_ff_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X97Y30         FDRE (Prop_fdre_C_Q)         0.456     3.540 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mar_complete_vec_ff_reg[3]/Q
+                         net (fo=1, routed)           1.093     4.633    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mar_complete_vec_ff[3]
+    SLICE_X97Y30         LUT6 (Prop_lut6_I2_O)        0.124     4.757 f  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[1]_i_5/O
+                         net (fo=1, routed)           0.801     5.558    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[1]_i_5_n_0
+    SLICE_X95Y30         LUT6 (Prop_lut6_I1_O)        0.124     5.682 f  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[1]_i_3/O
+                         net (fo=1, routed)           0.154     5.836    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[1]_i_3_n_0
+    SLICE_X95Y30         LUT2 (Prop_lut2_I1_O)        0.124     5.960 f  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[1]_i_2/O
+                         net (fo=5, routed)           0.386     6.346    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[1]_i_2_n_0
+    SLICE_X94Y30         LUT3 (Prop_lut3_I2_O)        0.124     6.470 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[4]_i_2/O
+                         net (fo=7, routed)           0.353     6.823    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[4]_i_2_n_0
+    SLICE_X94Y29         LUT6 (Prop_lut6_I2_O)        0.124     6.947 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[4]_i_1/O
+                         net (fo=2, routed)           0.742     7.689    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mrd_complete_ptr_ff[4]_i_1_n_0
+    SLICE_X94Y28         LUT6 (Prop_lut6_I3_O)        0.124     7.813 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mr_done_ff_i_4/O
+                         net (fo=1, routed)           0.000     7.813    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mr_done_ff_i_4_n_0
+    SLICE_X94Y28         CARRY4 (Prop_carry4_S[1]_CO[2])
+                                                      0.574     8.387 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mr_done_ff_reg_i_2/CO[2]
+                         net (fo=3, routed)           0.347     8.734    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/mr_done2
+    SLICE_X93Y28         LUT5 (Prop_lut5_I0_O)        0.310     9.044 f  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/datapath[3][0]_i_6/O
+                         net (fo=1, routed)           0.298     9.342    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/Maw_track/maw_fifow_push_1ff_reg_3
+    SLICE_X91Y28         LUT4 (Prop_lut4_I1_O)        0.124     9.466 f  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/Maw_track/datapath[3][0]_i_2/O
+                         net (fo=2, routed)           0.316     9.781    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/Maw_track/notfull_ff_reg_0
+    SLICE_X90Y27         LUT6 (Prop_lut6_I0_O)        0.124     9.905 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/Maw_track/maw_fifow_push_1ff_i_1/O
+                         net (fo=1, routed)           0.000     9.905    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/Maw_track_n_10
+    SLICE_X90Y27         FDRE                                         r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/maw_fifow_push_1ff_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      7.000     7.000 r  
+    PS7_X0Y0             PS7                          0.000     7.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088     8.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     8.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.608     9.788    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/s_axi_aclk
+    SLICE_X90Y27         FDRE                                         r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/maw_fifow_push_1ff_reg/C
+                         clock pessimism              0.230    10.017    
+                         clock uncertainty           -0.111     9.906    
+    SLICE_X90Y27         FDRE (Setup_fdre_C_D)        0.081     9.987    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_wr/maw_fifow_push_1ff_reg
+  -------------------------------------------------------------------
+                         required time                          9.987    
+                         arrival time                          -9.905    
+  -------------------------------------------------------------------
+                         slack                                  0.082    
+
+Slack (MET) :             0.100ns  (required time - arrival time)
+  Source:                 atm_system_i/smartconnect_1/inst/m00_exit_pipeline/m00_exit/inst/ar_reg/m_vector_i_reg[1069]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Destination:            atm_system_i/axi_traffic_manager_0/inst/core/atm_axil_csr_inst/s_axil_ctrl_rdata_reg[5]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            7.000ns  (clk_fpga_0 rise@7.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        6.809ns  (logic 1.439ns (21.133%)  route 5.370ns (78.867%))
+  Logic Levels:           5  (LUT3=1 LUT5=2 LUT6=2)
+  Clock Path Skew:        -0.061ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.647ns = ( 9.647 - 7.000 ) 
+    Source Clock Delay      (SCD):    2.937ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Uncertainty:      0.111ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.210ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.643     2.937    atm_system_i/smartconnect_1/inst/m00_exit_pipeline/m00_exit/inst/ar_reg/aclk
+    SLICE_X45Y83         FDRE                                         r  atm_system_i/smartconnect_1/inst/m00_exit_pipeline/m00_exit/inst/ar_reg/m_vector_i_reg[1069]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X45Y83         FDRE (Prop_fdre_C_Q)         0.419     3.356 r  atm_system_i/smartconnect_1/inst/m00_exit_pipeline/m00_exit/inst/ar_reg/m_vector_i_reg[1069]/Q
+                         net (fo=221, routed)         1.750     5.106    atm_system_i/axi_traffic_manager_0/inst/core/atm_axil_csr_inst/s_axil_ctrl_araddr[5]
+    SLICE_X54Y63         LUT3 (Prop_lut3_I0_O)        0.320     5.426 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_axil_csr_inst/s_axil_ctrl_rdata[31]_i_19/O
+                         net (fo=96, routed)          1.060     6.486    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/s_axil_ctrl_rdata_reg[1]_i_8_0
+    SLICE_X60Y71         LUT6 (Prop_lut6_I2_O)        0.328     6.814 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/s_axil_ctrl_rdata[5]_i_19/O
+                         net (fo=1, routed)           0.795     7.608    atm_system_i/axi_traffic_manager_0/inst/core/atm_axil_csr_inst/s_axil_ctrl_rdata[5]_i_3
+    SLICE_X58Y63         LUT5 (Prop_lut5_I4_O)        0.124     7.732 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_axil_csr_inst/s_axil_ctrl_rdata[5]_i_10/O
+                         net (fo=1, routed)           1.179     8.911    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/s_axil_ctrl_rdata_reg[5]
+    SLICE_X38Y65         LUT5 (Prop_lut5_I4_O)        0.124     9.035 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/s_axil_ctrl_rdata[5]_i_3/O
+                         net (fo=1, routed)           0.587     9.622    atm_system_i/axi_traffic_manager_0/inst/core/atm_admission_ctrl_inst/s_axil_ctrl_rdata_reg[5]
+    SLICE_X38Y69         LUT6 (Prop_lut6_I4_O)        0.124     9.746 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_admission_ctrl_inst/s_axil_ctrl_rdata[5]_i_1/O
+                         net (fo=1, routed)           0.000     9.746    atm_system_i/axi_traffic_manager_0/inst/core/atm_axil_csr_inst/s_axil_ctrl_rdata_reg[31]_0[5]
+    SLICE_X38Y69         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_axil_csr_inst/s_axil_ctrl_rdata_reg[5]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      7.000     7.000 r  
+    PS7_X0Y0             PS7                          0.000     7.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088     8.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     8.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.468     9.647    atm_system_i/axi_traffic_manager_0/inst/core/atm_axil_csr_inst/aclk
+    SLICE_X38Y69         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_axil_csr_inst/s_axil_ctrl_rdata_reg[5]/C
+                         clock pessimism              0.229     9.876    
+                         clock uncertainty           -0.111     9.765    
+    SLICE_X38Y69         FDRE (Setup_fdre_C_D)        0.081     9.846    atm_system_i/axi_traffic_manager_0/inst/core/atm_axil_csr_inst/s_axil_ctrl_rdata_reg[5]
+  -------------------------------------------------------------------
+                         required time                          9.846    
+                         arrival time                          -9.746    
+  -------------------------------------------------------------------
+                         slack                                  0.100    
+
+Slack (MET) :             0.114ns  (required time - arrival time)
+  Source:                 atm_system_i/axi_traffic_manager_0/inst/core/atm_ingress_port_inst[1].inst/aw_held_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Destination:            atm_system_i/axi_traffic_manager_0/inst/core/atm_admission_ctrl_inst/wr_out_q_reg[1][6]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            7.000ns  (clk_fpga_0 rise@7.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        6.769ns  (logic 2.550ns (37.672%)  route 4.219ns (62.328%))
+  Logic Levels:           9  (CARRY4=2 LUT2=2 LUT4=1 LUT5=1 LUT6=3)
+  Clock Path Skew:        -0.068ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.711ns = ( 9.711 - 7.000 ) 
+    Source Clock Delay      (SCD):    3.008ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Uncertainty:      0.111ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.210ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.714     3.008    atm_system_i/axi_traffic_manager_0/inst/core/atm_ingress_port_inst[1].inst/aclk
+    SLICE_X60Y54         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_ingress_port_inst[1].inst/aw_held_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X60Y54         FDRE (Prop_fdre_C_Q)         0.456     3.464 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_ingress_port_inst[1].inst/aw_held_reg/Q
+                         net (fo=16, routed)          0.687     4.151    atm_system_i/axi_traffic_manager_0/inst/core/atm_axil_csr_inst/aw_req_valid[1]
+    SLICE_X60Y54         LUT2 (Prop_lut2_I1_O)        0.152     4.303 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_axil_csr_inst/atm_egress_mux_inst_i_122/O
+                         net (fo=7, routed)           0.687     4.990    atm_system_i/axi_traffic_manager_0/inst/core/atm_axil_csr_inst/ingress_enable_mask_reg[1]_1
+    SLICE_X60Y56         LUT6 (Prop_lut6_I2_O)        0.332     5.322 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_axil_csr_inst/atm_egress_mux_inst_i_125/O
+                         net (fo=2, routed)           0.441     5.763    atm_system_i/axi_traffic_manager_0/inst/core/atm_aw_arbiter_inst/rr_ptr_reg[1]_1
+    SLICE_X60Y56         LUT6 (Prop_lut6_I2_O)        0.124     5.887 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_aw_arbiter_inst/rr_ptr[1]_i_2__0/O
+                         net (fo=80, routed)          0.559     6.446    atm_system_i/axi_traffic_manager_0/inst/core/atm_axil_csr_inst/skid_data_reg[0]_0
+    SLICE_X59Y57         LUT5 (Prop_lut5_I3_O)        0.124     6.570 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_axil_csr_inst/atm_egress_mux_inst_i_1/O
+                         net (fo=5, routed)           0.443     7.013    atm_system_i/axi_traffic_manager_0/inst/core/atm_egress_mux_inst/aw_admit_ok
+    SLICE_X56Y57         LUT4 (Prop_lut4_I2_O)        0.124     7.137 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_egress_mux_inst/m_axi_out_awvalid_INST_0/O
+                         net (fo=10, routed)          0.318     7.454    atm_system_i/axi_traffic_manager_0/inst/core/aw_slice/m_axi_out_awvalid
+    SLICE_X56Y57         LUT2 (Prop_lut2_I0_O)        0.124     7.578 r  atm_system_i/axi_traffic_manager_0/inst/core/aw_slice/atm_wdata_steer_inst_i_2/O
+                         net (fo=23, routed)          0.542     8.120    atm_system_i/axi_traffic_manager_0/inst/core/atm_aw_arbiter_inst/wr_out_q_reg[2][0]
+    SLICE_X59Y60         LUT6 (Prop_lut6_I1_O)        0.124     8.244 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_aw_arbiter_inst/wr_out_q[1][4]_i_6/O
+                         net (fo=1, routed)           0.543     8.787    atm_system_i/axi_traffic_manager_0/inst/core/atm_admission_ctrl_inst/wr_out_q_reg[1][4]_0[0]
+    SLICE_X59Y62         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.656     9.443 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_admission_ctrl_inst/wr_out_q_reg[1][4]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.443    atm_system_i/axi_traffic_manager_0/inst/core/atm_admission_ctrl_inst/wr_out_q_reg[1][4]_i_1_n_0
+    SLICE_X59Y63         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334     9.777 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_admission_ctrl_inst/wr_out_q_reg[1][7]_i_2/O[1]
+                         net (fo=1, routed)           0.000     9.777    atm_system_i/axi_traffic_manager_0/inst/core/atm_admission_ctrl_inst/wr_out_q_reg[1][7]_i_2_n_6
+    SLICE_X59Y63         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_admission_ctrl_inst/wr_out_q_reg[1][6]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      7.000     7.000 r  
+    PS7_X0Y0             PS7                          0.000     7.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088     8.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     8.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.532     9.711    atm_system_i/axi_traffic_manager_0/inst/core/atm_admission_ctrl_inst/aclk
+    SLICE_X59Y63         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_admission_ctrl_inst/wr_out_q_reg[1][6]/C
+                         clock pessimism              0.229     9.940    
+                         clock uncertainty           -0.111     9.829    
+    SLICE_X59Y63         FDRE (Setup_fdre_C_D)        0.062     9.891    atm_system_i/axi_traffic_manager_0/inst/core/atm_admission_ctrl_inst/wr_out_q_reg[1][6]
+  -------------------------------------------------------------------
+                         required time                          9.891    
+                         arrival time                          -9.777    
+  -------------------------------------------------------------------
+                         slack                                  0.114    
+
+Slack (MET) :             0.129ns  (required time - arrival time)
+  Source:                 atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/headreg_ff_reg[70]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Destination:            atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.be_ff_reg[6]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            7.000ns  (clk_fpga_0 rise@7.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        6.853ns  (logic 1.697ns (24.763%)  route 5.156ns (75.237%))
+  Logic Levels:           6  (LUT3=1 LUT5=2 LUT6=3)
+  Clock Path Skew:        0.016ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.875ns = ( 9.875 - 7.000 ) 
+    Source Clock Delay      (SCD):    3.089ns
+    Clock Pessimism Removal (CPR):    0.230ns
+  Clock Uncertainty:      0.111ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.210ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.795     3.089    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/s_axi_aclk
+    SLICE_X92Y35         FDRE                                         r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/headreg_ff_reg[70]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X92Y35         FDRE (Prop_fdre_C_Q)         0.518     3.607 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/headreg_ff_reg[70]/Q
+                         net (fo=4, routed)           1.155     4.762    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/martrk_in_search_id[3]
+    SLICE_X96Y33         LUT6 (Prop_lut6_I0_O)        0.124     4.886 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/ATG_FF_0.wrap_mask_ff[9]_i_6__0/O
+                         net (fo=1, routed)           0.500     5.386    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/ATG_FF_0.wrap_mask_ff[9]_i_6__0_n_0
+    SLICE_X97Y33         LUT5 (Prop_lut5_I1_O)        0.124     5.510 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/ATG_FF_0.wrap_mask_ff[9]_i_4__0/O
+                         net (fo=39, routed)          1.021     6.531    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/mar_agen1_pop
+    SLICE_X107Y34        LUT5 (Prop_lut5_I0_O)        0.120     6.651 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.wrap_mask_ff[9]_i_2__3/O
+                         net (fo=95, routed)          1.134     7.786    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/mar_fifo1_pop
+    SLICE_X110Y38        LUT3 (Prop_lut3_I1_O)        0.355     8.141 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.size_ff[2]_i_1__2/O
+                         net (fo=11, routed)          0.907     9.047    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.size_ff[2]_i_1__2_n_0
+    SLICE_X111Y35        LUT6 (Prop_lut6_I1_O)        0.332     9.379 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.be_ff[6]_i_2__0/O
+                         net (fo=1, routed)           0.439     9.818    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/p_1_in0_in[6]
+    SLICE_X112Y34        LUT6 (Prop_lut6_I5_O)        0.124     9.942 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.be_ff[6]_i_1/O
+                         net (fo=1, routed)           0.000     9.942    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/be[6]
+    SLICE_X112Y34        FDRE                                         r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.be_ff_reg[6]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      7.000     7.000 r  
+    PS7_X0Y0             PS7                          0.000     7.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088     8.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     8.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.696     9.875    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/s_axi_aclk
+    SLICE_X112Y34        FDRE                                         r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.be_ff_reg[6]/C
+                         clock pessimism              0.230    10.105    
+                         clock uncertainty           -0.111     9.994    
+    SLICE_X112Y34        FDRE (Setup_fdre_C_D)        0.077    10.071    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.be_ff_reg[6]
+  -------------------------------------------------------------------
+                         required time                         10.071    
+                         arrival time                          -9.942    
+  -------------------------------------------------------------------
+                         slack                                  0.129    
+
+Slack (MET) :             0.130ns  (required time - arrival time)
+  Source:                 atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/headreg_ff_reg[70]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Destination:            atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.be_ff_reg[3]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            7.000ns  (clk_fpga_0 rise@7.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        6.808ns  (logic 1.660ns (24.383%)  route 5.148ns (75.617%))
+  Logic Levels:           6  (LUT3=1 LUT5=2 LUT6=3)
+  Clock Path Skew:        0.017ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.876ns = ( 9.876 - 7.000 ) 
+    Source Clock Delay      (SCD):    3.089ns
+    Clock Pessimism Removal (CPR):    0.230ns
+  Clock Uncertainty:      0.111ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.210ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.795     3.089    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/s_axi_aclk
+    SLICE_X92Y35         FDRE                                         r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/headreg_ff_reg[70]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X92Y35         FDRE (Prop_fdre_C_Q)         0.518     3.607 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/headreg_ff_reg[70]/Q
+                         net (fo=4, routed)           1.155     4.762    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/martrk_in_search_id[3]
+    SLICE_X96Y33         LUT6 (Prop_lut6_I0_O)        0.124     4.886 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/ATG_FF_0.wrap_mask_ff[9]_i_6__0/O
+                         net (fo=1, routed)           0.500     5.386    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/ATG_FF_0.wrap_mask_ff[9]_i_6__0_n_0
+    SLICE_X97Y33         LUT5 (Prop_lut5_I1_O)        0.124     5.510 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/Mr_fifo/ATG_FF_0.wrap_mask_ff[9]_i_4__0/O
+                         net (fo=39, routed)          1.021     6.531    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/mar_agen1_pop
+    SLICE_X107Y34        LUT5 (Prop_lut5_I0_O)        0.120     6.651 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.wrap_mask_ff[9]_i_2__3/O
+                         net (fo=95, routed)          1.003     7.654    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/mar_fifo1_pop
+    SLICE_X110Y38        LUT3 (Prop_lut3_I1_O)        0.323     7.977 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.size_ff[1]_i_1__2/O
+                         net (fo=10, routed)          1.054     9.031    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.size_ff[1]_i_1__2_n_0
+    SLICE_X111Y35        LUT6 (Prop_lut6_I2_O)        0.327     9.358 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.be_ff[3]_i_2__0/O
+                         net (fo=1, routed)           0.415     9.773    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/p_1_in0_in[3]
+    SLICE_X110Y35        LUT6 (Prop_lut6_I5_O)        0.124     9.897 r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.be_ff[3]_i_1__0/O
+                         net (fo=1, routed)           0.000     9.897    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/be[3]
+    SLICE_X110Y35        FDRE                                         r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.be_ff_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      7.000     7.000 r  
+    PS7_X0Y0             PS7                          0.000     7.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088     8.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     8.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=28475, routed)       1.697     9.877    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/s_axi_aclk
+    SLICE_X110Y35        FDRE                                         r  atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.be_ff_reg[3]/C
+                         clock pessimism              0.230    10.106    
+                         clock uncertainty           -0.111     9.995    
+    SLICE_X110Y35        FDRE (Setup_fdre_C_D)        0.032    10.027    atm_system_i/axi_traffic_gen_0/inst/ATG_MODE_AXI_BASIC_FULL.basic_n_full_top/mst_rd/ATG_M_R_OOO_F_YES.Mar_agen1/ATG_FF_0.be_ff_reg[3]
+  -------------------------------------------------------------------
+                         required time                         10.027    
+                         arrival time                          -9.897    
+  -------------------------------------------------------------------
+                         slack                                  0.130    
+
+
+
+

@@ -1,0 +1,1549 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Mon Dec 14 20:15:58 2026
+| Host         : nova running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_timing -setup -max_paths 20 -nworst 1 -unique_pins -file baseline_100mhz_top20.rpt
+| Design       : atm_system_wrapper
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.252ns  (required time - arrival time)
+  Source:                 atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin0_reg[2][0]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        9.349ns  (logic 2.690ns (28.773%)  route 6.659ns (71.227%))
+  Logic Levels:           10  (CARRY4=4 LUT2=1 LUT3=1 LUT5=1 LUT6=2 RAMD64E=1)
+  Clock Path Skew:        -0.076ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.641ns = ( 12.641 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.946ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.652     2.946    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/aclk
+    SLICE_X32Y54         FDRE                                         r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X32Y54         FDRE (Prop_fdre_C_Q)         0.518     3.464 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/Q
+                         net (fo=85, routed)          0.859     4.323    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/Q[1]
+    SLICE_X33Y56         LUT3 (Prop_lut3_I1_O)        0.149     4.472 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/s_axi_rid[2]_INST_0/O
+                         net (fo=51, routed)          1.093     5.565    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/ADDRC2
+    SLICE_X34Y57         RAMD64E (Prop_ramd64e_RADR2_O)
+                                                      0.332     5.897 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/RAMC/O
+                         net (fo=1, routed)           0.696     6.592    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]1[5]
+    SLICE_X33Y60         LUT2 (Prop_lut2_I1_O)        0.124     6.716 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5/O
+                         net (fo=1, routed)           0.000     6.716    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5_n_0
+    SLICE_X33Y60         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     7.266 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.266    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2_n_0
+    SLICE_X33Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.380 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.380    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2_n_0
+    SLICE_X33Y62         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.494 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.494    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2_n_0
+    SLICE_X33Y63         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239     7.733 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][19]_i_2/O[2]
+                         net (fo=15, routed)          1.517     9.250    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]0[18]
+    SLICE_X33Y83         LUT5 (Prop_lut5_I1_O)        0.302     9.552 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_10/O
+                         net (fo=1, routed)           0.997    10.549    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_10_n_0
+    SLICE_X33Y83         LUT6 (Prop_lut6_I3_O)        0.124    10.673 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_5/O
+                         net (fo=4, routed)           0.459    11.132    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_5_n_0
+    SLICE_X33Y83         LUT6 (Prop_lut6_I5_O)        0.124    11.256 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_1/O
+                         net (fo=32, routed)          1.039    12.295    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin0[0]
+    SLICE_X42Y75         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin0_reg[2][0]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.462    12.641    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/aclk
+    SLICE_X42Y75         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin0_reg[2][0]/C
+                         clock pessimism              0.229    12.870    
+                         clock uncertainty           -0.154    12.716    
+    SLICE_X42Y75         FDRE (Setup_fdre_C_CE)      -0.169    12.547    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin0_reg[2][0]
+  -------------------------------------------------------------------
+                         required time                         12.547    
+                         arrival time                         -12.295    
+  -------------------------------------------------------------------
+                         slack                                  0.252    
+
+Slack (MET) :             0.252ns  (required time - arrival time)
+  Source:                 atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin0_reg[2][1]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        9.349ns  (logic 2.690ns (28.773%)  route 6.659ns (71.227%))
+  Logic Levels:           10  (CARRY4=4 LUT2=1 LUT3=1 LUT5=1 LUT6=2 RAMD64E=1)
+  Clock Path Skew:        -0.076ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.641ns = ( 12.641 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.946ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.652     2.946    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/aclk
+    SLICE_X32Y54         FDRE                                         r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X32Y54         FDRE (Prop_fdre_C_Q)         0.518     3.464 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/Q
+                         net (fo=85, routed)          0.859     4.323    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/Q[1]
+    SLICE_X33Y56         LUT3 (Prop_lut3_I1_O)        0.149     4.472 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/s_axi_rid[2]_INST_0/O
+                         net (fo=51, routed)          1.093     5.565    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/ADDRC2
+    SLICE_X34Y57         RAMD64E (Prop_ramd64e_RADR2_O)
+                                                      0.332     5.897 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/RAMC/O
+                         net (fo=1, routed)           0.696     6.592    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]1[5]
+    SLICE_X33Y60         LUT2 (Prop_lut2_I1_O)        0.124     6.716 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5/O
+                         net (fo=1, routed)           0.000     6.716    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5_n_0
+    SLICE_X33Y60         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     7.266 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.266    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2_n_0
+    SLICE_X33Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.380 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.380    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2_n_0
+    SLICE_X33Y62         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.494 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.494    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2_n_0
+    SLICE_X33Y63         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239     7.733 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][19]_i_2/O[2]
+                         net (fo=15, routed)          1.517     9.250    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]0[18]
+    SLICE_X33Y83         LUT5 (Prop_lut5_I1_O)        0.302     9.552 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_10/O
+                         net (fo=1, routed)           0.997    10.549    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_10_n_0
+    SLICE_X33Y83         LUT6 (Prop_lut6_I3_O)        0.124    10.673 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_5/O
+                         net (fo=4, routed)           0.459    11.132    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_5_n_0
+    SLICE_X33Y83         LUT6 (Prop_lut6_I5_O)        0.124    11.256 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_1/O
+                         net (fo=32, routed)          1.039    12.295    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin0[0]
+    SLICE_X42Y75         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin0_reg[2][1]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.462    12.641    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/aclk
+    SLICE_X42Y75         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin0_reg[2][1]/C
+                         clock pessimism              0.229    12.870    
+                         clock uncertainty           -0.154    12.716    
+    SLICE_X42Y75         FDRE (Setup_fdre_C_CE)      -0.169    12.547    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin0_reg[2][1]
+  -------------------------------------------------------------------
+                         required time                         12.547    
+                         arrival time                         -12.295    
+  -------------------------------------------------------------------
+                         slack                                  0.252    
+
+Slack (MET) :             0.252ns  (required time - arrival time)
+  Source:                 atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin0_reg[2][2]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        9.349ns  (logic 2.690ns (28.773%)  route 6.659ns (71.227%))
+  Logic Levels:           10  (CARRY4=4 LUT2=1 LUT3=1 LUT5=1 LUT6=2 RAMD64E=1)
+  Clock Path Skew:        -0.076ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.641ns = ( 12.641 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.946ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.652     2.946    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/aclk
+    SLICE_X32Y54         FDRE                                         r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X32Y54         FDRE (Prop_fdre_C_Q)         0.518     3.464 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/Q
+                         net (fo=85, routed)          0.859     4.323    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/Q[1]
+    SLICE_X33Y56         LUT3 (Prop_lut3_I1_O)        0.149     4.472 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/s_axi_rid[2]_INST_0/O
+                         net (fo=51, routed)          1.093     5.565    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/ADDRC2
+    SLICE_X34Y57         RAMD64E (Prop_ramd64e_RADR2_O)
+                                                      0.332     5.897 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/RAMC/O
+                         net (fo=1, routed)           0.696     6.592    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]1[5]
+    SLICE_X33Y60         LUT2 (Prop_lut2_I1_O)        0.124     6.716 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5/O
+                         net (fo=1, routed)           0.000     6.716    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5_n_0
+    SLICE_X33Y60         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     7.266 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.266    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2_n_0
+    SLICE_X33Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.380 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.380    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2_n_0
+    SLICE_X33Y62         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.494 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.494    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2_n_0
+    SLICE_X33Y63         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239     7.733 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][19]_i_2/O[2]
+                         net (fo=15, routed)          1.517     9.250    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]0[18]
+    SLICE_X33Y83         LUT5 (Prop_lut5_I1_O)        0.302     9.552 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_10/O
+                         net (fo=1, routed)           0.997    10.549    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_10_n_0
+    SLICE_X33Y83         LUT6 (Prop_lut6_I3_O)        0.124    10.673 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_5/O
+                         net (fo=4, routed)           0.459    11.132    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_5_n_0
+    SLICE_X33Y83         LUT6 (Prop_lut6_I5_O)        0.124    11.256 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_1/O
+                         net (fo=32, routed)          1.039    12.295    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin0[0]
+    SLICE_X42Y75         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin0_reg[2][2]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.462    12.641    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/aclk
+    SLICE_X42Y75         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin0_reg[2][2]/C
+                         clock pessimism              0.229    12.870    
+                         clock uncertainty           -0.154    12.716    
+    SLICE_X42Y75         FDRE (Setup_fdre_C_CE)      -0.169    12.547    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin0_reg[2][2]
+  -------------------------------------------------------------------
+                         required time                         12.547    
+                         arrival time                         -12.295    
+  -------------------------------------------------------------------
+                         slack                                  0.252    
+
+Slack (MET) :             0.252ns  (required time - arrival time)
+  Source:                 atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin0_reg[2][3]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        9.349ns  (logic 2.690ns (28.773%)  route 6.659ns (71.227%))
+  Logic Levels:           10  (CARRY4=4 LUT2=1 LUT3=1 LUT5=1 LUT6=2 RAMD64E=1)
+  Clock Path Skew:        -0.076ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.641ns = ( 12.641 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.946ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.652     2.946    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/aclk
+    SLICE_X32Y54         FDRE                                         r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X32Y54         FDRE (Prop_fdre_C_Q)         0.518     3.464 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/Q
+                         net (fo=85, routed)          0.859     4.323    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/Q[1]
+    SLICE_X33Y56         LUT3 (Prop_lut3_I1_O)        0.149     4.472 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/s_axi_rid[2]_INST_0/O
+                         net (fo=51, routed)          1.093     5.565    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/ADDRC2
+    SLICE_X34Y57         RAMD64E (Prop_ramd64e_RADR2_O)
+                                                      0.332     5.897 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/RAMC/O
+                         net (fo=1, routed)           0.696     6.592    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]1[5]
+    SLICE_X33Y60         LUT2 (Prop_lut2_I1_O)        0.124     6.716 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5/O
+                         net (fo=1, routed)           0.000     6.716    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5_n_0
+    SLICE_X33Y60         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     7.266 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.266    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2_n_0
+    SLICE_X33Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.380 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.380    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2_n_0
+    SLICE_X33Y62         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.494 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.494    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2_n_0
+    SLICE_X33Y63         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239     7.733 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][19]_i_2/O[2]
+                         net (fo=15, routed)          1.517     9.250    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]0[18]
+    SLICE_X33Y83         LUT5 (Prop_lut5_I1_O)        0.302     9.552 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_10/O
+                         net (fo=1, routed)           0.997    10.549    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_10_n_0
+    SLICE_X33Y83         LUT6 (Prop_lut6_I3_O)        0.124    10.673 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_5/O
+                         net (fo=4, routed)           0.459    11.132    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_5_n_0
+    SLICE_X33Y83         LUT6 (Prop_lut6_I5_O)        0.124    11.256 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_1/O
+                         net (fo=32, routed)          1.039    12.295    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin0[0]
+    SLICE_X42Y75         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin0_reg[2][3]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.462    12.641    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/aclk
+    SLICE_X42Y75         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin0_reg[2][3]/C
+                         clock pessimism              0.229    12.870    
+                         clock uncertainty           -0.154    12.716    
+    SLICE_X42Y75         FDRE (Setup_fdre_C_CE)      -0.169    12.547    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin0_reg[2][3]
+  -------------------------------------------------------------------
+                         required time                         12.547    
+                         arrival time                         -12.295    
+  -------------------------------------------------------------------
+                         slack                                  0.252    
+
+Slack (MET) :             0.324ns  (required time - arrival time)
+  Source:                 atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][28]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        9.250ns  (logic 2.690ns (29.080%)  route 6.560ns (70.920%))
+  Logic Levels:           10  (CARRY4=4 LUT2=1 LUT3=1 LUT5=1 LUT6=2 RAMD64E=1)
+  Clock Path Skew:        -0.067ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.650ns = ( 12.650 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.946ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.652     2.946    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/aclk
+    SLICE_X32Y54         FDRE                                         r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X32Y54         FDRE (Prop_fdre_C_Q)         0.518     3.464 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/Q
+                         net (fo=85, routed)          0.859     4.323    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/Q[1]
+    SLICE_X33Y56         LUT3 (Prop_lut3_I1_O)        0.149     4.472 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/s_axi_rid[2]_INST_0/O
+                         net (fo=51, routed)          1.093     5.565    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/ADDRC2
+    SLICE_X34Y57         RAMD64E (Prop_ramd64e_RADR2_O)
+                                                      0.332     5.897 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/RAMC/O
+                         net (fo=1, routed)           0.696     6.592    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]1[5]
+    SLICE_X33Y60         LUT2 (Prop_lut2_I1_O)        0.124     6.716 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5/O
+                         net (fo=1, routed)           0.000     6.716    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5_n_0
+    SLICE_X33Y60         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     7.266 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.266    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2_n_0
+    SLICE_X33Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.380 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.380    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2_n_0
+    SLICE_X33Y62         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.494 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.494    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2_n_0
+    SLICE_X33Y63         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239     7.733 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][19]_i_2/O[2]
+                         net (fo=15, routed)          1.517     9.250    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]0[18]
+    SLICE_X33Y83         LUT5 (Prop_lut5_I1_O)        0.302     9.552 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_10/O
+                         net (fo=1, routed)           0.997    10.549    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_10_n_0
+    SLICE_X33Y83         LUT6 (Prop_lut6_I3_O)        0.124    10.673 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_5/O
+                         net (fo=4, routed)           0.693    11.366    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_5_n_0
+    SLICE_X36Y76         LUT6 (Prop_lut6_I5_O)        0.124    11.490 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin1[2][0]_i_1/O
+                         net (fo=32, routed)          0.707    12.196    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1[0]
+    SLICE_X39Y82         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][28]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.471    12.650    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/aclk
+    SLICE_X39Y82         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][28]/C
+                         clock pessimism              0.229    12.879    
+                         clock uncertainty           -0.154    12.725    
+    SLICE_X39Y82         FDRE (Setup_fdre_C_CE)      -0.205    12.520    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][28]
+  -------------------------------------------------------------------
+                         required time                         12.520    
+                         arrival time                         -12.196    
+  -------------------------------------------------------------------
+                         slack                                  0.324    
+
+Slack (MET) :             0.324ns  (required time - arrival time)
+  Source:                 atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][29]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        9.250ns  (logic 2.690ns (29.080%)  route 6.560ns (70.920%))
+  Logic Levels:           10  (CARRY4=4 LUT2=1 LUT3=1 LUT5=1 LUT6=2 RAMD64E=1)
+  Clock Path Skew:        -0.067ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.650ns = ( 12.650 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.946ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.652     2.946    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/aclk
+    SLICE_X32Y54         FDRE                                         r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X32Y54         FDRE (Prop_fdre_C_Q)         0.518     3.464 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/Q
+                         net (fo=85, routed)          0.859     4.323    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/Q[1]
+    SLICE_X33Y56         LUT3 (Prop_lut3_I1_O)        0.149     4.472 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/s_axi_rid[2]_INST_0/O
+                         net (fo=51, routed)          1.093     5.565    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/ADDRC2
+    SLICE_X34Y57         RAMD64E (Prop_ramd64e_RADR2_O)
+                                                      0.332     5.897 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/RAMC/O
+                         net (fo=1, routed)           0.696     6.592    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]1[5]
+    SLICE_X33Y60         LUT2 (Prop_lut2_I1_O)        0.124     6.716 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5/O
+                         net (fo=1, routed)           0.000     6.716    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5_n_0
+    SLICE_X33Y60         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     7.266 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.266    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2_n_0
+    SLICE_X33Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.380 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.380    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2_n_0
+    SLICE_X33Y62         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.494 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.494    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2_n_0
+    SLICE_X33Y63         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239     7.733 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][19]_i_2/O[2]
+                         net (fo=15, routed)          1.517     9.250    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]0[18]
+    SLICE_X33Y83         LUT5 (Prop_lut5_I1_O)        0.302     9.552 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_10/O
+                         net (fo=1, routed)           0.997    10.549    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_10_n_0
+    SLICE_X33Y83         LUT6 (Prop_lut6_I3_O)        0.124    10.673 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_5/O
+                         net (fo=4, routed)           0.693    11.366    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_5_n_0
+    SLICE_X36Y76         LUT6 (Prop_lut6_I5_O)        0.124    11.490 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin1[2][0]_i_1/O
+                         net (fo=32, routed)          0.707    12.196    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1[0]
+    SLICE_X39Y82         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][29]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.471    12.650    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/aclk
+    SLICE_X39Y82         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][29]/C
+                         clock pessimism              0.229    12.879    
+                         clock uncertainty           -0.154    12.725    
+    SLICE_X39Y82         FDRE (Setup_fdre_C_CE)      -0.205    12.520    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][29]
+  -------------------------------------------------------------------
+                         required time                         12.520    
+                         arrival time                         -12.196    
+  -------------------------------------------------------------------
+                         slack                                  0.324    
+
+Slack (MET) :             0.324ns  (required time - arrival time)
+  Source:                 atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][30]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        9.250ns  (logic 2.690ns (29.080%)  route 6.560ns (70.920%))
+  Logic Levels:           10  (CARRY4=4 LUT2=1 LUT3=1 LUT5=1 LUT6=2 RAMD64E=1)
+  Clock Path Skew:        -0.067ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.650ns = ( 12.650 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.946ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.652     2.946    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/aclk
+    SLICE_X32Y54         FDRE                                         r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X32Y54         FDRE (Prop_fdre_C_Q)         0.518     3.464 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/Q
+                         net (fo=85, routed)          0.859     4.323    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/Q[1]
+    SLICE_X33Y56         LUT3 (Prop_lut3_I1_O)        0.149     4.472 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/s_axi_rid[2]_INST_0/O
+                         net (fo=51, routed)          1.093     5.565    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/ADDRC2
+    SLICE_X34Y57         RAMD64E (Prop_ramd64e_RADR2_O)
+                                                      0.332     5.897 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/RAMC/O
+                         net (fo=1, routed)           0.696     6.592    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]1[5]
+    SLICE_X33Y60         LUT2 (Prop_lut2_I1_O)        0.124     6.716 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5/O
+                         net (fo=1, routed)           0.000     6.716    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5_n_0
+    SLICE_X33Y60         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     7.266 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.266    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2_n_0
+    SLICE_X33Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.380 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.380    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2_n_0
+    SLICE_X33Y62         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.494 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.494    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2_n_0
+    SLICE_X33Y63         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239     7.733 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][19]_i_2/O[2]
+                         net (fo=15, routed)          1.517     9.250    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]0[18]
+    SLICE_X33Y83         LUT5 (Prop_lut5_I1_O)        0.302     9.552 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_10/O
+                         net (fo=1, routed)           0.997    10.549    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_10_n_0
+    SLICE_X33Y83         LUT6 (Prop_lut6_I3_O)        0.124    10.673 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_5/O
+                         net (fo=4, routed)           0.693    11.366    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_5_n_0
+    SLICE_X36Y76         LUT6 (Prop_lut6_I5_O)        0.124    11.490 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin1[2][0]_i_1/O
+                         net (fo=32, routed)          0.707    12.196    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1[0]
+    SLICE_X39Y82         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][30]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.471    12.650    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/aclk
+    SLICE_X39Y82         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][30]/C
+                         clock pessimism              0.229    12.879    
+                         clock uncertainty           -0.154    12.725    
+    SLICE_X39Y82         FDRE (Setup_fdre_C_CE)      -0.205    12.520    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][30]
+  -------------------------------------------------------------------
+                         required time                         12.520    
+                         arrival time                         -12.196    
+  -------------------------------------------------------------------
+                         slack                                  0.324    
+
+Slack (MET) :             0.324ns  (required time - arrival time)
+  Source:                 atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][31]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        9.250ns  (logic 2.690ns (29.080%)  route 6.560ns (70.920%))
+  Logic Levels:           10  (CARRY4=4 LUT2=1 LUT3=1 LUT5=1 LUT6=2 RAMD64E=1)
+  Clock Path Skew:        -0.067ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.650ns = ( 12.650 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.946ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.652     2.946    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/aclk
+    SLICE_X32Y54         FDRE                                         r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X32Y54         FDRE (Prop_fdre_C_Q)         0.518     3.464 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/Q
+                         net (fo=85, routed)          0.859     4.323    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/Q[1]
+    SLICE_X33Y56         LUT3 (Prop_lut3_I1_O)        0.149     4.472 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/s_axi_rid[2]_INST_0/O
+                         net (fo=51, routed)          1.093     5.565    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/ADDRC2
+    SLICE_X34Y57         RAMD64E (Prop_ramd64e_RADR2_O)
+                                                      0.332     5.897 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/RAMC/O
+                         net (fo=1, routed)           0.696     6.592    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]1[5]
+    SLICE_X33Y60         LUT2 (Prop_lut2_I1_O)        0.124     6.716 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5/O
+                         net (fo=1, routed)           0.000     6.716    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5_n_0
+    SLICE_X33Y60         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     7.266 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.266    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2_n_0
+    SLICE_X33Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.380 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.380    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2_n_0
+    SLICE_X33Y62         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.494 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.494    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2_n_0
+    SLICE_X33Y63         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239     7.733 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][19]_i_2/O[2]
+                         net (fo=15, routed)          1.517     9.250    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]0[18]
+    SLICE_X33Y83         LUT5 (Prop_lut5_I1_O)        0.302     9.552 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_10/O
+                         net (fo=1, routed)           0.997    10.549    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_10_n_0
+    SLICE_X33Y83         LUT6 (Prop_lut6_I3_O)        0.124    10.673 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_5/O
+                         net (fo=4, routed)           0.693    11.366    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_5_n_0
+    SLICE_X36Y76         LUT6 (Prop_lut6_I5_O)        0.124    11.490 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin1[2][0]_i_1/O
+                         net (fo=32, routed)          0.707    12.196    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1[0]
+    SLICE_X39Y82         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][31]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.471    12.650    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/aclk
+    SLICE_X39Y82         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][31]/C
+                         clock pessimism              0.229    12.879    
+                         clock uncertainty           -0.154    12.725    
+    SLICE_X39Y82         FDRE (Setup_fdre_C_CE)      -0.205    12.520    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][31]
+  -------------------------------------------------------------------
+                         required time                         12.520    
+                         arrival time                         -12.196    
+  -------------------------------------------------------------------
+                         slack                                  0.324    
+
+Slack (MET) :             0.334ns  (required time - arrival time)
+  Source:                 atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][24]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        9.238ns  (logic 2.690ns (29.118%)  route 6.548ns (70.882%))
+  Logic Levels:           10  (CARRY4=4 LUT2=1 LUT3=1 LUT5=1 LUT6=2 RAMD64E=1)
+  Clock Path Skew:        -0.069ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.648ns = ( 12.648 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.946ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.652     2.946    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/aclk
+    SLICE_X32Y54         FDRE                                         r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X32Y54         FDRE (Prop_fdre_C_Q)         0.518     3.464 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/Q
+                         net (fo=85, routed)          0.859     4.323    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/Q[1]
+    SLICE_X33Y56         LUT3 (Prop_lut3_I1_O)        0.149     4.472 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/s_axi_rid[2]_INST_0/O
+                         net (fo=51, routed)          1.093     5.565    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/ADDRC2
+    SLICE_X34Y57         RAMD64E (Prop_ramd64e_RADR2_O)
+                                                      0.332     5.897 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/RAMC/O
+                         net (fo=1, routed)           0.696     6.592    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]1[5]
+    SLICE_X33Y60         LUT2 (Prop_lut2_I1_O)        0.124     6.716 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5/O
+                         net (fo=1, routed)           0.000     6.716    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5_n_0
+    SLICE_X33Y60         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     7.266 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.266    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2_n_0
+    SLICE_X33Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.380 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.380    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2_n_0
+    SLICE_X33Y62         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.494 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.494    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2_n_0
+    SLICE_X33Y63         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239     7.733 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][19]_i_2/O[2]
+                         net (fo=15, routed)          1.517     9.250    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]0[18]
+    SLICE_X33Y83         LUT5 (Prop_lut5_I1_O)        0.302     9.552 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_10/O
+                         net (fo=1, routed)           0.997    10.549    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_10_n_0
+    SLICE_X33Y83         LUT6 (Prop_lut6_I3_O)        0.124    10.673 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_5/O
+                         net (fo=4, routed)           0.693    11.366    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_5_n_0
+    SLICE_X36Y76         LUT6 (Prop_lut6_I5_O)        0.124    11.490 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin1[2][0]_i_1/O
+                         net (fo=32, routed)          0.695    12.184    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1[0]
+    SLICE_X39Y81         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][24]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.469    12.648    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/aclk
+    SLICE_X39Y81         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][24]/C
+                         clock pessimism              0.229    12.877    
+                         clock uncertainty           -0.154    12.723    
+    SLICE_X39Y81         FDRE (Setup_fdre_C_CE)      -0.205    12.518    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][24]
+  -------------------------------------------------------------------
+                         required time                         12.518    
+                         arrival time                         -12.184    
+  -------------------------------------------------------------------
+                         slack                                  0.334    
+
+Slack (MET) :             0.334ns  (required time - arrival time)
+  Source:                 atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][25]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        9.238ns  (logic 2.690ns (29.118%)  route 6.548ns (70.882%))
+  Logic Levels:           10  (CARRY4=4 LUT2=1 LUT3=1 LUT5=1 LUT6=2 RAMD64E=1)
+  Clock Path Skew:        -0.069ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.648ns = ( 12.648 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.946ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.652     2.946    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/aclk
+    SLICE_X32Y54         FDRE                                         r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X32Y54         FDRE (Prop_fdre_C_Q)         0.518     3.464 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/Q
+                         net (fo=85, routed)          0.859     4.323    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/Q[1]
+    SLICE_X33Y56         LUT3 (Prop_lut3_I1_O)        0.149     4.472 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/s_axi_rid[2]_INST_0/O
+                         net (fo=51, routed)          1.093     5.565    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/ADDRC2
+    SLICE_X34Y57         RAMD64E (Prop_ramd64e_RADR2_O)
+                                                      0.332     5.897 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/RAMC/O
+                         net (fo=1, routed)           0.696     6.592    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]1[5]
+    SLICE_X33Y60         LUT2 (Prop_lut2_I1_O)        0.124     6.716 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5/O
+                         net (fo=1, routed)           0.000     6.716    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5_n_0
+    SLICE_X33Y60         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     7.266 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.266    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2_n_0
+    SLICE_X33Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.380 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.380    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2_n_0
+    SLICE_X33Y62         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.494 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.494    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2_n_0
+    SLICE_X33Y63         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239     7.733 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][19]_i_2/O[2]
+                         net (fo=15, routed)          1.517     9.250    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]0[18]
+    SLICE_X33Y83         LUT5 (Prop_lut5_I1_O)        0.302     9.552 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_10/O
+                         net (fo=1, routed)           0.997    10.549    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_10_n_0
+    SLICE_X33Y83         LUT6 (Prop_lut6_I3_O)        0.124    10.673 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_5/O
+                         net (fo=4, routed)           0.693    11.366    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_5_n_0
+    SLICE_X36Y76         LUT6 (Prop_lut6_I5_O)        0.124    11.490 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin1[2][0]_i_1/O
+                         net (fo=32, routed)          0.695    12.184    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1[0]
+    SLICE_X39Y81         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][25]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.469    12.648    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/aclk
+    SLICE_X39Y81         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][25]/C
+                         clock pessimism              0.229    12.877    
+                         clock uncertainty           -0.154    12.723    
+    SLICE_X39Y81         FDRE (Setup_fdre_C_CE)      -0.205    12.518    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][25]
+  -------------------------------------------------------------------
+                         required time                         12.518    
+                         arrival time                         -12.184    
+  -------------------------------------------------------------------
+                         slack                                  0.334    
+
+Slack (MET) :             0.334ns  (required time - arrival time)
+  Source:                 atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][26]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        9.238ns  (logic 2.690ns (29.118%)  route 6.548ns (70.882%))
+  Logic Levels:           10  (CARRY4=4 LUT2=1 LUT3=1 LUT5=1 LUT6=2 RAMD64E=1)
+  Clock Path Skew:        -0.069ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.648ns = ( 12.648 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.946ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.652     2.946    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/aclk
+    SLICE_X32Y54         FDRE                                         r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X32Y54         FDRE (Prop_fdre_C_Q)         0.518     3.464 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/Q
+                         net (fo=85, routed)          0.859     4.323    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/Q[1]
+    SLICE_X33Y56         LUT3 (Prop_lut3_I1_O)        0.149     4.472 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/s_axi_rid[2]_INST_0/O
+                         net (fo=51, routed)          1.093     5.565    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/ADDRC2
+    SLICE_X34Y57         RAMD64E (Prop_ramd64e_RADR2_O)
+                                                      0.332     5.897 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/RAMC/O
+                         net (fo=1, routed)           0.696     6.592    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]1[5]
+    SLICE_X33Y60         LUT2 (Prop_lut2_I1_O)        0.124     6.716 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5/O
+                         net (fo=1, routed)           0.000     6.716    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5_n_0
+    SLICE_X33Y60         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     7.266 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.266    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2_n_0
+    SLICE_X33Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.380 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.380    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2_n_0
+    SLICE_X33Y62         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.494 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.494    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2_n_0
+    SLICE_X33Y63         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239     7.733 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][19]_i_2/O[2]
+                         net (fo=15, routed)          1.517     9.250    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]0[18]
+    SLICE_X33Y83         LUT5 (Prop_lut5_I1_O)        0.302     9.552 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_10/O
+                         net (fo=1, routed)           0.997    10.549    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_10_n_0
+    SLICE_X33Y83         LUT6 (Prop_lut6_I3_O)        0.124    10.673 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_5/O
+                         net (fo=4, routed)           0.693    11.366    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_5_n_0
+    SLICE_X36Y76         LUT6 (Prop_lut6_I5_O)        0.124    11.490 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin1[2][0]_i_1/O
+                         net (fo=32, routed)          0.695    12.184    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1[0]
+    SLICE_X39Y81         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][26]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.469    12.648    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/aclk
+    SLICE_X39Y81         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][26]/C
+                         clock pessimism              0.229    12.877    
+                         clock uncertainty           -0.154    12.723    
+    SLICE_X39Y81         FDRE (Setup_fdre_C_CE)      -0.205    12.518    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][26]
+  -------------------------------------------------------------------
+                         required time                         12.518    
+                         arrival time                         -12.184    
+  -------------------------------------------------------------------
+                         slack                                  0.334    
+
+Slack (MET) :             0.334ns  (required time - arrival time)
+  Source:                 atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][27]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        9.238ns  (logic 2.690ns (29.118%)  route 6.548ns (70.882%))
+  Logic Levels:           10  (CARRY4=4 LUT2=1 LUT3=1 LUT5=1 LUT6=2 RAMD64E=1)
+  Clock Path Skew:        -0.069ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.648ns = ( 12.648 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.946ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.652     2.946    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/aclk
+    SLICE_X32Y54         FDRE                                         r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X32Y54         FDRE (Prop_fdre_C_Q)         0.518     3.464 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/Q
+                         net (fo=85, routed)          0.859     4.323    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/Q[1]
+    SLICE_X33Y56         LUT3 (Prop_lut3_I1_O)        0.149     4.472 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/s_axi_rid[2]_INST_0/O
+                         net (fo=51, routed)          1.093     5.565    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/ADDRC2
+    SLICE_X34Y57         RAMD64E (Prop_ramd64e_RADR2_O)
+                                                      0.332     5.897 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/RAMC/O
+                         net (fo=1, routed)           0.696     6.592    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]1[5]
+    SLICE_X33Y60         LUT2 (Prop_lut2_I1_O)        0.124     6.716 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5/O
+                         net (fo=1, routed)           0.000     6.716    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5_n_0
+    SLICE_X33Y60         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     7.266 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.266    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2_n_0
+    SLICE_X33Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.380 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.380    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2_n_0
+    SLICE_X33Y62         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.494 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.494    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2_n_0
+    SLICE_X33Y63         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239     7.733 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][19]_i_2/O[2]
+                         net (fo=15, routed)          1.517     9.250    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]0[18]
+    SLICE_X33Y83         LUT5 (Prop_lut5_I1_O)        0.302     9.552 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_10/O
+                         net (fo=1, routed)           0.997    10.549    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_10_n_0
+    SLICE_X33Y83         LUT6 (Prop_lut6_I3_O)        0.124    10.673 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_5/O
+                         net (fo=4, routed)           0.693    11.366    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_5_n_0
+    SLICE_X36Y76         LUT6 (Prop_lut6_I5_O)        0.124    11.490 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin1[2][0]_i_1/O
+                         net (fo=32, routed)          0.695    12.184    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1[0]
+    SLICE_X39Y81         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][27]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.469    12.648    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/aclk
+    SLICE_X39Y81         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][27]/C
+                         clock pessimism              0.229    12.877    
+                         clock uncertainty           -0.154    12.723    
+    SLICE_X39Y81         FDRE (Setup_fdre_C_CE)      -0.205    12.518    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][27]
+  -------------------------------------------------------------------
+                         required time                         12.518    
+                         arrival time                         -12.184    
+  -------------------------------------------------------------------
+                         slack                                  0.334    
+
+Slack (MET) :             0.342ns  (required time - arrival time)
+  Source:                 atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][20]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        9.229ns  (logic 2.690ns (29.147%)  route 6.539ns (70.853%))
+  Logic Levels:           10  (CARRY4=4 LUT2=1 LUT3=1 LUT5=1 LUT6=2 RAMD64E=1)
+  Clock Path Skew:        -0.070ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.647ns = ( 12.647 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.946ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.652     2.946    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/aclk
+    SLICE_X32Y54         FDRE                                         r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X32Y54         FDRE (Prop_fdre_C_Q)         0.518     3.464 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/Q
+                         net (fo=85, routed)          0.859     4.323    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/Q[1]
+    SLICE_X33Y56         LUT3 (Prop_lut3_I1_O)        0.149     4.472 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/s_axi_rid[2]_INST_0/O
+                         net (fo=51, routed)          1.093     5.565    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/ADDRC2
+    SLICE_X34Y57         RAMD64E (Prop_ramd64e_RADR2_O)
+                                                      0.332     5.897 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/RAMC/O
+                         net (fo=1, routed)           0.696     6.592    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]1[5]
+    SLICE_X33Y60         LUT2 (Prop_lut2_I1_O)        0.124     6.716 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5/O
+                         net (fo=1, routed)           0.000     6.716    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5_n_0
+    SLICE_X33Y60         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     7.266 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.266    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2_n_0
+    SLICE_X33Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.380 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.380    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2_n_0
+    SLICE_X33Y62         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.494 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.494    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2_n_0
+    SLICE_X33Y63         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239     7.733 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][19]_i_2/O[2]
+                         net (fo=15, routed)          1.517     9.250    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]0[18]
+    SLICE_X33Y83         LUT5 (Prop_lut5_I1_O)        0.302     9.552 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_10/O
+                         net (fo=1, routed)           0.997    10.549    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_10_n_0
+    SLICE_X33Y83         LUT6 (Prop_lut6_I3_O)        0.124    10.673 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_5/O
+                         net (fo=4, routed)           0.693    11.366    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_5_n_0
+    SLICE_X36Y76         LUT6 (Prop_lut6_I5_O)        0.124    11.490 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin1[2][0]_i_1/O
+                         net (fo=32, routed)          0.685    12.175    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1[0]
+    SLICE_X39Y80         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][20]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.468    12.647    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/aclk
+    SLICE_X39Y80         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][20]/C
+                         clock pessimism              0.229    12.876    
+                         clock uncertainty           -0.154    12.722    
+    SLICE_X39Y80         FDRE (Setup_fdre_C_CE)      -0.205    12.517    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][20]
+  -------------------------------------------------------------------
+                         required time                         12.517    
+                         arrival time                         -12.175    
+  -------------------------------------------------------------------
+                         slack                                  0.342    
+
+Slack (MET) :             0.342ns  (required time - arrival time)
+  Source:                 atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][21]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        9.229ns  (logic 2.690ns (29.147%)  route 6.539ns (70.853%))
+  Logic Levels:           10  (CARRY4=4 LUT2=1 LUT3=1 LUT5=1 LUT6=2 RAMD64E=1)
+  Clock Path Skew:        -0.070ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.647ns = ( 12.647 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.946ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.652     2.946    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/aclk
+    SLICE_X32Y54         FDRE                                         r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X32Y54         FDRE (Prop_fdre_C_Q)         0.518     3.464 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/Q
+                         net (fo=85, routed)          0.859     4.323    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/Q[1]
+    SLICE_X33Y56         LUT3 (Prop_lut3_I1_O)        0.149     4.472 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/s_axi_rid[2]_INST_0/O
+                         net (fo=51, routed)          1.093     5.565    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/ADDRC2
+    SLICE_X34Y57         RAMD64E (Prop_ramd64e_RADR2_O)
+                                                      0.332     5.897 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/RAMC/O
+                         net (fo=1, routed)           0.696     6.592    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]1[5]
+    SLICE_X33Y60         LUT2 (Prop_lut2_I1_O)        0.124     6.716 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5/O
+                         net (fo=1, routed)           0.000     6.716    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5_n_0
+    SLICE_X33Y60         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     7.266 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.266    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2_n_0
+    SLICE_X33Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.380 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.380    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2_n_0
+    SLICE_X33Y62         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.494 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.494    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2_n_0
+    SLICE_X33Y63         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239     7.733 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][19]_i_2/O[2]
+                         net (fo=15, routed)          1.517     9.250    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]0[18]
+    SLICE_X33Y83         LUT5 (Prop_lut5_I1_O)        0.302     9.552 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_10/O
+                         net (fo=1, routed)           0.997    10.549    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_10_n_0
+    SLICE_X33Y83         LUT6 (Prop_lut6_I3_O)        0.124    10.673 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_5/O
+                         net (fo=4, routed)           0.693    11.366    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_5_n_0
+    SLICE_X36Y76         LUT6 (Prop_lut6_I5_O)        0.124    11.490 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin1[2][0]_i_1/O
+                         net (fo=32, routed)          0.685    12.175    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1[0]
+    SLICE_X39Y80         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][21]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.468    12.647    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/aclk
+    SLICE_X39Y80         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][21]/C
+                         clock pessimism              0.229    12.876    
+                         clock uncertainty           -0.154    12.722    
+    SLICE_X39Y80         FDRE (Setup_fdre_C_CE)      -0.205    12.517    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][21]
+  -------------------------------------------------------------------
+                         required time                         12.517    
+                         arrival time                         -12.175    
+  -------------------------------------------------------------------
+                         slack                                  0.342    
+
+Slack (MET) :             0.342ns  (required time - arrival time)
+  Source:                 atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][22]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        9.229ns  (logic 2.690ns (29.147%)  route 6.539ns (70.853%))
+  Logic Levels:           10  (CARRY4=4 LUT2=1 LUT3=1 LUT5=1 LUT6=2 RAMD64E=1)
+  Clock Path Skew:        -0.070ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.647ns = ( 12.647 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.946ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.652     2.946    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/aclk
+    SLICE_X32Y54         FDRE                                         r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X32Y54         FDRE (Prop_fdre_C_Q)         0.518     3.464 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/Q
+                         net (fo=85, routed)          0.859     4.323    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/Q[1]
+    SLICE_X33Y56         LUT3 (Prop_lut3_I1_O)        0.149     4.472 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/s_axi_rid[2]_INST_0/O
+                         net (fo=51, routed)          1.093     5.565    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/ADDRC2
+    SLICE_X34Y57         RAMD64E (Prop_ramd64e_RADR2_O)
+                                                      0.332     5.897 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/RAMC/O
+                         net (fo=1, routed)           0.696     6.592    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]1[5]
+    SLICE_X33Y60         LUT2 (Prop_lut2_I1_O)        0.124     6.716 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5/O
+                         net (fo=1, routed)           0.000     6.716    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5_n_0
+    SLICE_X33Y60         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     7.266 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.266    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2_n_0
+    SLICE_X33Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.380 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.380    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2_n_0
+    SLICE_X33Y62         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.494 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.494    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2_n_0
+    SLICE_X33Y63         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239     7.733 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][19]_i_2/O[2]
+                         net (fo=15, routed)          1.517     9.250    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]0[18]
+    SLICE_X33Y83         LUT5 (Prop_lut5_I1_O)        0.302     9.552 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_10/O
+                         net (fo=1, routed)           0.997    10.549    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_10_n_0
+    SLICE_X33Y83         LUT6 (Prop_lut6_I3_O)        0.124    10.673 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_5/O
+                         net (fo=4, routed)           0.693    11.366    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_5_n_0
+    SLICE_X36Y76         LUT6 (Prop_lut6_I5_O)        0.124    11.490 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin1[2][0]_i_1/O
+                         net (fo=32, routed)          0.685    12.175    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1[0]
+    SLICE_X39Y80         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][22]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.468    12.647    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/aclk
+    SLICE_X39Y80         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][22]/C
+                         clock pessimism              0.229    12.876    
+                         clock uncertainty           -0.154    12.722    
+    SLICE_X39Y80         FDRE (Setup_fdre_C_CE)      -0.205    12.517    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][22]
+  -------------------------------------------------------------------
+                         required time                         12.517    
+                         arrival time                         -12.175    
+  -------------------------------------------------------------------
+                         slack                                  0.342    
+
+Slack (MET) :             0.342ns  (required time - arrival time)
+  Source:                 atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][23]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        9.229ns  (logic 2.690ns (29.147%)  route 6.539ns (70.853%))
+  Logic Levels:           10  (CARRY4=4 LUT2=1 LUT3=1 LUT5=1 LUT6=2 RAMD64E=1)
+  Clock Path Skew:        -0.070ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.647ns = ( 12.647 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.946ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.652     2.946    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/aclk
+    SLICE_X32Y54         FDRE                                         r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X32Y54         FDRE (Prop_fdre_C_Q)         0.518     3.464 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/Q
+                         net (fo=85, routed)          0.859     4.323    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/Q[1]
+    SLICE_X33Y56         LUT3 (Prop_lut3_I1_O)        0.149     4.472 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/s_axi_rid[2]_INST_0/O
+                         net (fo=51, routed)          1.093     5.565    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/ADDRC2
+    SLICE_X34Y57         RAMD64E (Prop_ramd64e_RADR2_O)
+                                                      0.332     5.897 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/RAMC/O
+                         net (fo=1, routed)           0.696     6.592    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]1[5]
+    SLICE_X33Y60         LUT2 (Prop_lut2_I1_O)        0.124     6.716 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5/O
+                         net (fo=1, routed)           0.000     6.716    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5_n_0
+    SLICE_X33Y60         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     7.266 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.266    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2_n_0
+    SLICE_X33Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.380 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.380    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2_n_0
+    SLICE_X33Y62         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.494 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.494    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2_n_0
+    SLICE_X33Y63         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239     7.733 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][19]_i_2/O[2]
+                         net (fo=15, routed)          1.517     9.250    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]0[18]
+    SLICE_X33Y83         LUT5 (Prop_lut5_I1_O)        0.302     9.552 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_10/O
+                         net (fo=1, routed)           0.997    10.549    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_10_n_0
+    SLICE_X33Y83         LUT6 (Prop_lut6_I3_O)        0.124    10.673 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_5/O
+                         net (fo=4, routed)           0.693    11.366    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[2][0]_i_5_n_0
+    SLICE_X36Y76         LUT6 (Prop_lut6_I5_O)        0.124    11.490 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin1[2][0]_i_1/O
+                         net (fo=32, routed)          0.685    12.175    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1[0]
+    SLICE_X39Y80         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][23]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.468    12.647    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/aclk
+    SLICE_X39Y80         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][23]/C
+                         clock pessimism              0.229    12.876    
+                         clock uncertainty           -0.154    12.722    
+    SLICE_X39Y80         FDRE (Setup_fdre_C_CE)      -0.205    12.517    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[2][23]
+  -------------------------------------------------------------------
+                         required time                         12.517    
+                         arrival time                         -12.175    
+  -------------------------------------------------------------------
+                         slack                                  0.342    
+
+Slack (MET) :             0.344ns  (required time - arrival time)
+  Source:                 atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[0][28]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        9.228ns  (logic 2.882ns (31.231%)  route 6.346ns (68.769%))
+  Logic Levels:           11  (CARRY4=5 LUT2=1 LUT3=1 LUT5=1 LUT6=2 RAMD64E=1)
+  Clock Path Skew:        -0.069ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.648ns = ( 12.648 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.946ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.652     2.946    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/aclk
+    SLICE_X32Y54         FDRE                                         r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X32Y54         FDRE (Prop_fdre_C_Q)         0.518     3.464 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/Q
+                         net (fo=85, routed)          0.859     4.323    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/Q[1]
+    SLICE_X33Y56         LUT3 (Prop_lut3_I1_O)        0.149     4.472 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/s_axi_rid[2]_INST_0/O
+                         net (fo=51, routed)          1.093     5.565    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/ADDRC2
+    SLICE_X34Y57         RAMD64E (Prop_ramd64e_RADR2_O)
+                                                      0.332     5.897 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/RAMC/O
+                         net (fo=1, routed)           0.696     6.592    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]1[5]
+    SLICE_X33Y60         LUT2 (Prop_lut2_I1_O)        0.124     6.716 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5/O
+                         net (fo=1, routed)           0.000     6.716    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5_n_0
+    SLICE_X33Y60         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     7.266 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.266    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2_n_0
+    SLICE_X33Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.380 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.380    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2_n_0
+    SLICE_X33Y62         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.494 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.494    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2_n_0
+    SLICE_X33Y63         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.608 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][19]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.608    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][19]_i_2_n_0
+    SLICE_X33Y64         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313     7.921 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][23]_i_2/O[3]
+                         net (fo=15, routed)          1.439     9.361    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]0[23]
+    SLICE_X30Y75         LUT5 (Prop_lut5_I0_O)        0.306     9.667 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[0][0]_i_7/O
+                         net (fo=1, routed)           0.670    10.337    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[0][0]_i_7_n_0
+    SLICE_X30Y75         LUT6 (Prop_lut6_I0_O)        0.124    10.461 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[0][0]_i_5/O
+                         net (fo=4, routed)           0.781    11.241    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[0][0]_i_5_n_0
+    SLICE_X40Y75         LUT6 (Prop_lut6_I5_O)        0.124    11.365 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin1[0][0]_i_1/O
+                         net (fo=32, routed)          0.809    12.174    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[0][31]_0
+    SLICE_X41Y81         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[0][28]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.469    12.648    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/aclk
+    SLICE_X41Y81         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[0][28]/C
+                         clock pessimism              0.229    12.877    
+                         clock uncertainty           -0.154    12.723    
+    SLICE_X41Y81         FDRE (Setup_fdre_C_CE)      -0.205    12.518    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[0][28]
+  -------------------------------------------------------------------
+                         required time                         12.518    
+                         arrival time                         -12.174    
+  -------------------------------------------------------------------
+                         slack                                  0.344    
+
+Slack (MET) :             0.344ns  (required time - arrival time)
+  Source:                 atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[0][29]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        9.228ns  (logic 2.882ns (31.231%)  route 6.346ns (68.769%))
+  Logic Levels:           11  (CARRY4=5 LUT2=1 LUT3=1 LUT5=1 LUT6=2 RAMD64E=1)
+  Clock Path Skew:        -0.069ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.648ns = ( 12.648 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.946ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.652     2.946    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/aclk
+    SLICE_X32Y54         FDRE                                         r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X32Y54         FDRE (Prop_fdre_C_Q)         0.518     3.464 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/Q
+                         net (fo=85, routed)          0.859     4.323    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/Q[1]
+    SLICE_X33Y56         LUT3 (Prop_lut3_I1_O)        0.149     4.472 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/s_axi_rid[2]_INST_0/O
+                         net (fo=51, routed)          1.093     5.565    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/ADDRC2
+    SLICE_X34Y57         RAMD64E (Prop_ramd64e_RADR2_O)
+                                                      0.332     5.897 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/RAMC/O
+                         net (fo=1, routed)           0.696     6.592    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]1[5]
+    SLICE_X33Y60         LUT2 (Prop_lut2_I1_O)        0.124     6.716 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5/O
+                         net (fo=1, routed)           0.000     6.716    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5_n_0
+    SLICE_X33Y60         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     7.266 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.266    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2_n_0
+    SLICE_X33Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.380 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.380    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2_n_0
+    SLICE_X33Y62         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.494 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.494    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2_n_0
+    SLICE_X33Y63         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.608 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][19]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.608    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][19]_i_2_n_0
+    SLICE_X33Y64         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313     7.921 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][23]_i_2/O[3]
+                         net (fo=15, routed)          1.439     9.361    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]0[23]
+    SLICE_X30Y75         LUT5 (Prop_lut5_I0_O)        0.306     9.667 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[0][0]_i_7/O
+                         net (fo=1, routed)           0.670    10.337    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[0][0]_i_7_n_0
+    SLICE_X30Y75         LUT6 (Prop_lut6_I0_O)        0.124    10.461 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[0][0]_i_5/O
+                         net (fo=4, routed)           0.781    11.241    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[0][0]_i_5_n_0
+    SLICE_X40Y75         LUT6 (Prop_lut6_I5_O)        0.124    11.365 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin1[0][0]_i_1/O
+                         net (fo=32, routed)          0.809    12.174    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[0][31]_0
+    SLICE_X41Y81         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[0][29]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.469    12.648    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/aclk
+    SLICE_X41Y81         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[0][29]/C
+                         clock pessimism              0.229    12.877    
+                         clock uncertainty           -0.154    12.723    
+    SLICE_X41Y81         FDRE (Setup_fdre_C_CE)      -0.205    12.518    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[0][29]
+  -------------------------------------------------------------------
+                         required time                         12.518    
+                         arrival time                         -12.174    
+  -------------------------------------------------------------------
+                         slack                                  0.344    
+
+Slack (MET) :             0.344ns  (required time - arrival time)
+  Source:                 atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[0][30]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        9.228ns  (logic 2.882ns (31.231%)  route 6.346ns (68.769%))
+  Logic Levels:           11  (CARRY4=5 LUT2=1 LUT3=1 LUT5=1 LUT6=2 RAMD64E=1)
+  Clock Path Skew:        -0.069ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.648ns = ( 12.648 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.946ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.652     2.946    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/aclk
+    SLICE_X32Y54         FDRE                                         r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X32Y54         FDRE (Prop_fdre_C_Q)         0.518     3.464 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/Q
+                         net (fo=85, routed)          0.859     4.323    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/Q[1]
+    SLICE_X33Y56         LUT3 (Prop_lut3_I1_O)        0.149     4.472 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/s_axi_rid[2]_INST_0/O
+                         net (fo=51, routed)          1.093     5.565    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/ADDRC2
+    SLICE_X34Y57         RAMD64E (Prop_ramd64e_RADR2_O)
+                                                      0.332     5.897 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/RAMC/O
+                         net (fo=1, routed)           0.696     6.592    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]1[5]
+    SLICE_X33Y60         LUT2 (Prop_lut2_I1_O)        0.124     6.716 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5/O
+                         net (fo=1, routed)           0.000     6.716    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5_n_0
+    SLICE_X33Y60         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     7.266 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.266    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2_n_0
+    SLICE_X33Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.380 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.380    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2_n_0
+    SLICE_X33Y62         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.494 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.494    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2_n_0
+    SLICE_X33Y63         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.608 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][19]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.608    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][19]_i_2_n_0
+    SLICE_X33Y64         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313     7.921 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][23]_i_2/O[3]
+                         net (fo=15, routed)          1.439     9.361    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]0[23]
+    SLICE_X30Y75         LUT5 (Prop_lut5_I0_O)        0.306     9.667 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[0][0]_i_7/O
+                         net (fo=1, routed)           0.670    10.337    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[0][0]_i_7_n_0
+    SLICE_X30Y75         LUT6 (Prop_lut6_I0_O)        0.124    10.461 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[0][0]_i_5/O
+                         net (fo=4, routed)           0.781    11.241    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[0][0]_i_5_n_0
+    SLICE_X40Y75         LUT6 (Prop_lut6_I5_O)        0.124    11.365 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin1[0][0]_i_1/O
+                         net (fo=32, routed)          0.809    12.174    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[0][31]_0
+    SLICE_X41Y81         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[0][30]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.469    12.648    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/aclk
+    SLICE_X41Y81         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[0][30]/C
+                         clock pessimism              0.229    12.877    
+                         clock uncertainty           -0.154    12.723    
+    SLICE_X41Y81         FDRE (Setup_fdre_C_CE)      -0.205    12.518    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[0][30]
+  -------------------------------------------------------------------
+                         required time                         12.518    
+                         arrival time                         -12.174    
+  -------------------------------------------------------------------
+                         slack                                  0.344    
+
+Slack (MET) :             0.344ns  (required time - arrival time)
+  Source:                 atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[0][31]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        9.228ns  (logic 2.882ns (31.231%)  route 6.346ns (68.769%))
+  Logic Levels:           11  (CARRY4=5 LUT2=1 LUT3=1 LUT5=1 LUT6=2 RAMD64E=1)
+  Clock Path Skew:        -0.069ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.648ns = ( 12.648 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.946ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.652     2.946    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/aclk
+    SLICE_X32Y54         FDRE                                         r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X32Y54         FDRE (Prop_fdre_C_Q)         0.518     3.464 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/FSM_onehot_gen_endpoint.r_state_reg[3]/Q
+                         net (fo=85, routed)          0.859     4.323    atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/Q[1]
+    SLICE_X33Y56         LUT3 (Prop_lut3_I1_O)        0.149     4.472 r  atm_system_i/smartconnect_0/inst/s00_entry_pipeline/s00_mmu/inst/gen_endpoint.decerr_slave_inst/s_axi_rid[2]_INST_0/O
+                         net (fo=51, routed)          1.093     5.565    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/ADDRC2
+    SLICE_X34Y57         RAMD64E (Prop_ramd64e_RADR2_O)
+                                                      0.332     5.897 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_start_cycle_reg_0_63_3_5/RAMC/O
+                         net (fo=1, routed)           0.696     6.592    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]1[5]
+    SLICE_X33Y60         LUT2 (Prop_lut2_I1_O)        0.124     6.716 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5/O
+                         net (fo=1, routed)           0.000     6.716    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency[2][7]_i_5_n_0
+    SLICE_X33Y60         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     7.266 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.266    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][7]_i_2_n_0
+    SLICE_X33Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.380 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.380    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][11]_i_2_n_0
+    SLICE_X33Y62         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.494 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.494    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][15]_i_2_n_0
+    SLICE_X33Y63         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.608 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][19]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.608    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][19]_i_2_n_0
+    SLICE_X33Y64         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313     7.921 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/max_latency_reg[2][23]_i_2/O[3]
+                         net (fo=15, routed)          1.439     9.361    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/rd_latency_sample_reg[2]0[23]
+    SLICE_X30Y75         LUT5 (Prop_lut5_I0_O)        0.306     9.667 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[0][0]_i_7/O
+                         net (fo=1, routed)           0.670    10.337    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[0][0]_i_7_n_0
+    SLICE_X30Y75         LUT6 (Prop_lut6_I0_O)        0.124    10.461 f  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[0][0]_i_5/O
+                         net (fo=4, routed)           0.781    11.241    atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin0[0][0]_i_5_n_0
+    SLICE_X40Y75         LUT6 (Prop_lut6_I5_O)        0.124    11.365 r  atm_system_i/axi_traffic_manager_0/inst/core/atm_resp_scoreboard_inst/lat_bin1[0][0]_i_1/O
+                         net (fo=32, routed)          0.809    12.174    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[0][31]_0
+    SLICE_X41Y81         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[0][31]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  atm_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    atm_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  atm_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=27769, routed)       1.469    12.648    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/aclk
+    SLICE_X41Y81         FDRE                                         r  atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[0][31]/C
+                         clock pessimism              0.229    12.877    
+                         clock uncertainty           -0.154    12.723    
+    SLICE_X41Y81         FDRE (Setup_fdre_C_CE)      -0.205    12.518    atm_system_i/axi_traffic_manager_0/inst/core/atm_perf_counters_inst/lat_bin1_reg[0][31]
+  -------------------------------------------------------------------
+                         required time                         12.518    
+                         arrival time                         -12.174    
+  -------------------------------------------------------------------
+                         slack                                  0.344    
+
+
+
+

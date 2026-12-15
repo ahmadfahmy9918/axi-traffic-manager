@@ -1,0 +1,42 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Mon Dec 14 18:17:19 2026
+| Host         : nova running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_utilization -hierarchical -hierarchical_depth 3 -file baseline_50mhz_util_hier.rpt
+| Design       : atm_system_wrapper
+| Device       : xc7z020clg400-1
+| Speed File   : -1
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++---------------------------+------------------------------------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+|          Instance         |                           Module                           | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | DSP Blocks |
++---------------------------+------------------------------------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+| atm_system_wrapper        |                                                      (top) |      28548 |      25993 |    2468 |   87 | 40207 |     21 |      0 |          0 |
+|   atm_system_i            |                                                 atm_system |      28548 |      25993 |    2468 |   87 | 40207 |     21 |      0 |          0 |
+|     smartconnect_1        |                                atm_system_smartconnect_1_0 |       4850 |       4056 |     738 |   56 |  6224 |      0 |      0 |          0 |
+|       inst                |                        atm_system_smartconnect_1_0_bd_19e3 |       4850 |       4056 |     738 |   56 |  6224 |      0 |      0 |          0 |
+|     axi_traffic_gen_0     |                             atm_system_axi_traffic_gen_0_0 |       4559 |       4047 |     512 |    0 |  4134 |      7 |      0 |          0 |
+|       inst                | atm_system_axi_traffic_gen_0_0_axi_traffic_gen_v3_0_22_top |       4559 |       4047 |     512 |    0 |  4134 |      7 |      0 |          0 |
+|     axi_traffic_gen_1     |                             atm_system_axi_traffic_gen_0_1 |       4558 |       4046 |     512 |    0 |  4134 |      7 |      0 |          0 |
+|       inst                | atm_system_axi_traffic_gen_0_1_axi_traffic_gen_v3_0_22_top |       4558 |       4046 |     512 |    0 |  4134 |      7 |      0 |          0 |
+|     axi_traffic_gen_2     |                             atm_system_axi_traffic_gen_0_2 |       4554 |       4042 |     512 |    0 |  4134 |      7 |      0 |          0 |
+|       inst                | atm_system_axi_traffic_gen_0_2_axi_traffic_gen_v3_0_22_top |       4554 |       4042 |     512 |    0 |  4134 |      7 |      0 |          0 |
+|     axi_traffic_manager_0 |                         atm_system_axi_traffic_manager_0_1 |       8346 |       8346 |       0 |    0 | 19995 |      0 |      0 |          0 |
+|       inst                |         atm_system_axi_traffic_manager_0_1_atm_top_wrapper |       8346 |       8346 |       0 |    0 | 19995 |      0 |      0 |          0 |
+|     smartconnect_0        |                                atm_system_smartconnect_0_2 |       1692 |       1468 |     194 |   30 |  1553 |      0 |      0 |          0 |
+|       inst                |                        atm_system_smartconnect_0_2_bd_1833 |       1692 |       1468 |     194 |   30 |  1553 |      0 |      0 |          0 |
++---------------------------+------------------------------------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+
