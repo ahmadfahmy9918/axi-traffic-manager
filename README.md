@@ -444,7 +444,7 @@ Every number below comes from Vivado 2025.2 after **place and route of the full 
 ```
 rtl/           SystemVerilog source (atm_pkg.sv first in compile order)
 constraints/   atm_ooc.xdc: standalone (out-of-context) timing constraints
-scripts/       ooc_build.tcl (standalone synth/impl sweep), atm_system_bd.tcl (block design)
+scripts/       ooc_build.tcl (standalone synth/impl sweep), atm_bd.tcl (block design: 50 MHz snapshot, to be regenerated)
 ip_repo/       Vivado IP-packaged version of the core (atm_top_wrapper)
 docs/reports/  Vivado reports for every build quoted in this README
 ```
@@ -469,7 +469,7 @@ docs/reports/  Vivado reports for every build quoted in this README
 
 1. Create a project for `xc7z020clg400-1` (Zybo Z7-20 board files).
 2. Add `ip_repo/` as an IP repository (*Settings → IP → Repository*).
-3. In the Tcl console, run `source scripts/atm_system_bd.tcl` to rebuild the block design.
+3. In the Tcl console, run `source scripts/atm_bd.tcl` to rebuild the block design. *(This is still the original 50 MHz block design; a 142.857 MHz export is on the roadmap.)*
 4. Generate the HDL wrapper, then run synthesis and implementation.
 
 When changing `FCLK_CLK0`:
