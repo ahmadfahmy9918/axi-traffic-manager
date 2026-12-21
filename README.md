@@ -475,7 +475,8 @@ docs/reports/  Vivado reports for every build quoted in this README
 1. Create a project for `xc7z020clg400-1` (Zybo Z7-20 board files).
 2. Add `ip_repo/` as an IP repository (*Settings → IP → Repository*).
 3. In the Tcl console, run `source scripts/atm_bd.tcl` to rebuild the block design.
-4. Generate the HDL wrapper, then run synthesis and implementation.
+4. Generate the HDL wrapper. Before implementation, enable post-route physical optimisation ('(`set_property STEPS.POST_ROUTE_PHYS_OPT_DESIGN.IS_ENABLED true [get_runs impl_1]`), which
+   the full system needs to close at 142.857 MHz. Then run synthesis and implementation.
 
 When changing `FCLK_CLK0`:
 - In the IP Packager, set the `aclk` interface's `FREQ_HZ` to the **exact** frequency the PS reports, then repackage.
