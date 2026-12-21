@@ -5,7 +5,7 @@ A three-port AXI4 arbiter for a shared memory port. It has runtime-programmable 
 | | |
 |---|---|
 | **Interfaces** | 3 × AXI4 slave in, 1 × AXI4 master out, 1 × AXI4-Lite control/status (CSR) slave. 64-bit data, 32-bit address, 6-bit IDs |
-| **Clock** | **142.857 MHz**: every path into the IP meets timing in the full routed system (worst slack +0.100 ns). The original closed at 50 MHz |
+| **Clock** | **142.857 MHz**: the full routed system meets timing (WNS +0.001 ns, WHS +0.013 ns), and the worst path into this IP has +0.100 ns. The original closed at 50 MHz |
 | **Area** | **2,071 LUTs** (370 used as distributed RAM), **2,864 FFs**, 0 BRAM, 0 DSP: 75 % fewer LUTs and 86 % fewer flip-flops than the original |
 | **Control** | Fixed-priority or round-robin arbitration (set separately for reads and writes), aging, per-port read/write caps, QoS pass-through/override, 72 memory-mapped registers |
 
@@ -383,10 +383,15 @@ Every number below comes from Vivado 2025.2 after **place and route of the full 
 | Scope | Setup (worst / total negative slack) | Hold |
 |---|---|---|
 | Paths ending in this IP | **+0.100 ns** worst. All met | met |
-| Full system | **−0.257 ns** / −1.039 ns (10 endpoints) | +0.013 ns |
+| Full system | **+0.001 ns** / 0.000 ns (0 of 82,553 endpoints failing) | +0.013 ns. All met |
 
-- **All 10 failing endpoints are inside Xilinx IP:** 8 inside the AXI Traffic Generators, and 2 on smartconnect_0's AXI4→AXI3 burst splitter going into the PS7 HP0 port.
-- **Highest clock where the whole system fully closes so far: 100 MHz** (WNS +0.252 ns, WHS +0.009 ns).
+- **Closed by enabling post-route physical optimisation** on top of Vivado's default implementation strategy (`set_property STEPS.POST_ROUTE_PHYS_OPT_DESIGN.IS_ENABLED true [get_runs impl_1]`). Without that step, the same netlist missed by −0.257 ns (TNS −1.039 ns, 10 endpoints), and every failure was inside Xilinx IP:
+  - 8 inside the AXI Traffic Generators;
+  - 2 on smartconnect_0's AXI4→AXI3 burst splitter going into the PS7 HP0 port.
+
+  Post-route physical optimisation recovered that without any RTL or block-design change, and left this IP's own paths and utilization unchanged.
+- **There is no margin at the system level.** The tightest path, from smartconnect_0's burst splitter into PS7 `SAXIHP0AWSIZE`, has +0.001 ns, so a later change elsewhere in the design could tip it negative again. An AXI register slice in front of HP0 would give real margin (section 9).
+- Reports: [`4_pipelined_143mhz`](docs/reports/4_pipelined_143mhz) (default flow) and [`5_pipelined_143mhz_postroute_physopt`](docs/reports/5_pipelined_143mhz_postroute_physopt) (with post-route physical optimisation).
 - At 7 ns, a +0.100 ns worst slack means this IP's own logic would run at roughly 145 MHz in this placement.
 
 ---
@@ -426,8 +431,8 @@ Every number below comes from Vivado 2025.2 after **place and route of the full 
 ## 9. Roadmap
 
 - [ ] Re-run the directed testbench and the hardware sweep on the pipelined design, at 142.857 MHz instead of 50 MHz.
-- [ ] Close the last 0.257 ns of system timing. Options:
-  - a stronger implementation strategy;
+- [x] Close full-system timing at 142.857 MHz. Done by enabling post-route physical optimisation: WNS +0.001 ns.
+- [ ] Add system-level margin. Options:
   - an AXI register slice in front of HP0;
   - moving the traffic generators onto a slower clock of their own.
 - [ ] Pipeline the CSR read (registered address, two-cycle decode) to get margin on this IP's worst path.
@@ -444,7 +449,7 @@ Every number below comes from Vivado 2025.2 after **place and route of the full 
 ```
 rtl/           SystemVerilog source (atm_pkg.sv first in compile order)
 constraints/   atm_ooc.xdc: standalone (out-of-context) timing constraints
-scripts/       ooc_build.tcl (standalone synth/impl sweep), atm_bd.tcl (block design: 50 MHz snapshot, to be regenerated)
+scripts/       ooc_build.tcl (standalone synth/impl sweep), atm_bd.tcl (block design, 142.857 MHz)
 ip_repo/       Vivado IP-packaged version of the core (atm_top_wrapper)
 docs/reports/  Vivado reports for every build quoted in this README
 ```
@@ -469,7 +474,7 @@ docs/reports/  Vivado reports for every build quoted in this README
 
 1. Create a project for `xc7z020clg400-1` (Zybo Z7-20 board files).
 2. Add `ip_repo/` as an IP repository (*Settings → IP → Repository*).
-3. In the Tcl console, run `source scripts/atm_bd.tcl` to rebuild the block design. *(This is still the original 50 MHz block design; a 142.857 MHz export is on the roadmap.)*
+3. In the Tcl console, run `source scripts/atm_bd.tcl` to rebuild the block design.
 4. Generate the HDL wrapper, then run synthesis and implementation.
 
 When changing `FCLK_CLK0`:

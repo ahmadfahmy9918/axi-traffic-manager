@@ -1233,8 +1233,7 @@
         </spirit:parameter>
         <spirit:parameter>
           <spirit:name>FREQ_HZ</spirit:name>
-          <spirit:description>142857132</spirit:description>
-          <spirit:value spirit:resolve="user" spirit:id="BUSIFPARAM_VALUE.ACLK.FREQ_HZ">100000000</spirit:value>
+          <spirit:value spirit:resolve="user" spirit:id="BUSIFPARAM_VALUE.ACLK.FREQ_HZ">142857132</spirit:value>
         </spirit:parameter>
       </spirit:parameters>
     </spirit:busInterface>
@@ -1327,7 +1326,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>650adddd</spirit:value>
+            <spirit:value>3272e931</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -3795,11 +3794,6 @@
     <spirit:fileSet>
       <spirit:name>xilinx_anylanguagesynthesis_view_fileset</spirit:name>
       <spirit:file>
-        <spirit:name>src/constraints.xdc</spirit:name>
-        <spirit:userFileType>xdc</spirit:userFileType>
-        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
         <spirit:name>src/atm_pkg.sv</spirit:name>
         <spirit:fileType>systemVerilogSource</spirit:fileType>
         <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
@@ -3938,6 +3932,11 @@
         <spirit:fileType>systemVerilogSource</spirit:fileType>
         <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
       </spirit:file>
+      <spirit:file>
+        <spirit:name>src/atm_reg_slice.sv</spirit:name>
+        <spirit:fileType>systemVerilogSource</spirit:fileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+      </spirit:file>
     </spirit:fileSet>
     <spirit:fileSet>
       <spirit:name>xilinx_xpgui_view_fileset</spirit:name>
@@ -3986,18 +3985,18 @@
       </xilinx:taxonomies>
       <xilinx:displayName>axi_traffic_manager</xilinx:displayName>
       <xilinx:definitionSource>package_project</xilinx:definitionSource>
-      <xilinx:coreRevision>18</xilinx:coreRevision>
-      <xilinx:coreCreationDateTime>2026-12-15T02:50:19Z</xilinx:coreCreationDateTime>
+      <xilinx:coreRevision>22</xilinx:coreRevision>
+      <xilinx:coreCreationDateTime>2026-12-21T20:55:36Z</xilinx:coreCreationDateTime>
       <xilinx:configElementInfos>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.ACLK.FREQ_HZ" xilinx:valueSource="constant"/>
       </xilinx:configElementInfos>
     </xilinx:coreExtensions>
     <xilinx:packagingInfo>
       <xilinx:xilinxVersion>2025.2</xilinx:xilinxVersion>
-      <xilinx:checksum xilinx:scope="busInterfaces" xilinx:value="2032624b"/>
+      <xilinx:checksum xilinx:scope="busInterfaces" xilinx:value="9e131c09"/>
       <xilinx:checksum xilinx:scope="addressSpaces" xilinx:value="d9fc58b2"/>
       <xilinx:checksum xilinx:scope="memoryMaps" xilinx:value="01f42123"/>
-      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="88eb2a76"/>
+      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="a162cbb7"/>
       <xilinx:checksum xilinx:scope="ports" xilinx:value="109e1b90"/>
       <xilinx:checksum xilinx:scope="hdlParameters" xilinx:value="9922ba67"/>
       <xilinx:checksum xilinx:scope="parameters" xilinx:value="3eb21e2a"/>
