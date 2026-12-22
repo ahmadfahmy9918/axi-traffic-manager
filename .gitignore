@@ -29,3 +29,4 @@ xsim.dir/
 *.swp
 .vscode/
 .DS_Store
+sim_out/

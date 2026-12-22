@@ -5,9 +5,10 @@ A three-port AXI4 arbiter for a shared memory port. It has runtime-programmable 
 | | |
 |---|---|
 | **Interfaces** | 3 × AXI4 slave in, 1 × AXI4 master out, 1 × AXI4-Lite control/status (CSR) slave. 64-bit data, 32-bit address, 6-bit IDs |
-| **Clock** | **142.857 MHz**: the full routed system meets timing (WNS +0.001 ns, WHS +0.013 ns), and the worst path into this IP has +0.100 ns. The original closed at 50 MHz |
-| **Area** | **2,071 LUTs** (370 used as distributed RAM), **2,864 FFs**, 0 BRAM, 0 DSP: 75 % fewer LUTs and 86 % fewer flip-flops than the original |
+| **Clock** | **142.857 MHz** in the full routed system (WNS +0.024 ns, WHS +0.015 ns). Standalone Fmax is **133.3 MHz**, with 30 % of every period reserved for the neighbouring IP on each port. The original closed at 50 MHz |
+| **Area** | **2,082 LUTs** (370 used as distributed RAM), **2,906 FFs**, 0 BRAM, 0 DSP: 75 % fewer LUTs and 85 % fewer flip-flops than the original |
 | **Control** | Fixed-priority or round-robin arbitration (set separately for reads and writes), aging, per-port read/write caps, QoS pass-through/override, 72 memory-mapped registers |
+| **Verification** | 12 self-checking testbenches, 607 checks and AXI stability assertions. All pass in Vivado's simulator (XSIM) and in Verilator |
 
 The design began as my M.Eng. project, *Design and Evaluation of a Runtime-Tunable AXI4 Traffic Manager for Memory Contention Control* (Toronto Metropolitan University, 2026). That version worked and was characterised on hardware, but it only closed timing at 50 MHz. This revision is about timing closure. It covers:
 - why the original design was slow and large;
@@ -144,14 +145,16 @@ flowchart LR
    - Forwards the master's `AxQOS` unchanged, or replaces it with a per-port value set in software.
 5. **Egress mux** (`atm_egress_mux`)
    - Drives the request toward the egress slice. It gates `AxVALID` with: the grant, admission, the global enable bit, and (for writes) W-steering availability.
-   - When the slice accepts, that handshake is the **issue** event. It clears the port's holding register and updates the arbiter, admission counters and scoreboard.
+   - When the slice accepts, that handshake is the **issue** event. It clears the port's holding register and updates the arbiter, the admission counters and W steering.
+   - The source port travels through the slice with the request, so the scoreboard can be written from the handshake on `m_axi_out` instead (item 8).
 6. **W steering** (`atm_wdata_steer`)
    - On a write issue, it locks the W channel to the winning port for `AWLEN+1` beats and streams that port's FIFO out.
    - A new AW is issued only once the W channel is idle. W data therefore always follows AW order, and no write interleaving logic is needed.
 7. **Egress register slices** (`atm_reg_slice` × 5, new in this revision)
    - A two-entry skid buffer on every egress channel, so every `m_axi_out_*` signal comes straight from a flip-flop. Section 5 explains why.
 8. **Response scoreboard** (`atm_resp_scoreboard`)
-   - On issue, three 64-entry tables per direction record, against the transaction's AXI ID: the owning port, the burst length and the issue timestamp. All six tables are LUTRAM.
+   - Three 64-entry tables per direction record, against the transaction's AXI ID: the owning port, the burst length and the issue timestamp. All six tables are LUTRAM.
+   - The tables are written one cycle after the AR/AW handshake on `m_axi_out`, from a register that captures it. That keeps SmartConnect's `ARREADY`/`AWREADY` off the LUTRAM write enables. It is still early enough: the fastest legal response reaches the lookup two cycles after the handshake (one cycle on the bus, one in the R/B slice).
    - Returning `RID`/`BID` index those tables to route the response to its owner and to take `RREADY`/`BREADY` from that port.
    - It also produces a completion pulse, a latency sample and the burst length for the counters.
 9. **Performance counters** (`atm_perf_counters`)
@@ -167,7 +170,7 @@ flowchart LR
 | `BYTES_RD/WR` | `(len+1) × 8` bytes added per completion. This assumes full 64-bit beats |
 | `STALL_ARB` | Cycles the port was requesting but not granted |
 | `STALL_ADMIT` | Cycles the port was granted but blocked by its cap |
-| `LAT_SUM`, `LAT_MAX` | Read latency in cycles: sum and maximum |
+| `LAT_SUM`, `LAT_MAX` | Read latency in cycles, sum and maximum: from the AR handshake to the `RLAST` handshake, both on `m_axi_out`. Time a request spends inside this IP is excluded |
 | `LAT_BIN0..3` | Read-latency histogram: ≤ 4, 5–16, 17–64, ≥ 65 cycles |
 | `GLOBAL_CYCLE` | Free-running 64-bit cycle counter (one global counter) |
 
@@ -338,17 +341,21 @@ The slices also **fixed an AXI protocol violation.** In the original, `ARVALID`/
 | Original | 50 MHz | aging threshold → grant → admission → `ARVALID` → 32-bit outstanding counter | 17.88 ns | 27 | +1.753 ns |
 | Round 1 | 100 MHz | SmartConnect R decode → LUTRAM lookup → latency subtract → histogram counter | 9.35 ns | 10 | +0.252 ns |
 | Round 2 | 142.857 MHz | SmartConnect read address → CSR read multiplexer → `RDATA` register | 6.81 ns | 5 | +0.100 ns |
+| Latency fix (5.5) | 142.857 MHz | `ENABLE_MASK` register → AW grant → granted `AWLEN` → `+1` adder → W-steering beat counter | 6.45 ns | 6 | +0.029 ns |
 
 ### 5.5 How interface timing changed (for integration and verification)
 
 | Item | Original | Now |
 |---|---|---|
 | AR→R and AW→B round trip through the IP | – | +2 cycles (one slice each way); full throughput is kept |
-| Measured read latency | Bus latency | Bus latency **+ 2 cycles**. The timestamp is taken where the request enters the AR slice, and the completion where the response leaves the R slice. This is a fixed offset |
+| Measured read latency | Bus latency | Bus latency, exactly. The timestamp is taken one cycle after the AR handshake on `m_axi_out`, and the completion one cycle after the `RLAST` handshake (when it leaves the R slice). The two offsets cancel |
 | Aging boost | At the threshold | At threshold + 1 cycle |
 | Perf counters | Same cycle | 1 cycle late. A completion in the same cycle as a counter clear is now counted after the clear |
 | Outstanding counter decrements | On the bus handshake | 1 cycle later, after the response leaves the B/R slice. This can only under-admit, never over-admit |
 | `ARVALID`/`AWVALID`, payload, `RREADY`/`BREADY` | Combinational | Registered |
+| Scoreboard table write | At issue | One cycle after the AR/AW handshake on `m_axi_out` |
+
+The first pipelined version stamped the request when it entered the AR slice. Under `ARREADY` backpressure, the time it waited in the slice was then counted as memory latency: with a 3-cycle stall and a 10-cycle bus latency, `LAT_MAX` read 14. Writing the tables from the egress handshake (the scoreboard row above) made the count exactly the bus latency, the same definition as the original. It costs 42 flip-flops: the source port in each AR/AW slice, and the registered handshake with its ID, length and port.
 
 ### 5.6 Bring-up note: a build where half the IP disappeared
 
@@ -362,52 +369,104 @@ Both were found from the **per-module utilization report** and confirmed with `s
 
 ## 6. Results: utilization and timing
 
-Every number below comes from Vivado 2025.2 after **place and route of the full system**, not a standalone (out-of-context) run, on `xc7z020clg400-1` (speed grade -1). The raw reports are in [`docs/reports/`](docs/reports).
+All numbers come from Vivado 2025.2 on `xc7z020clg400-1` (speed grade -1), after place and route. There are two kinds:
+- **In the full system:** the block design of section 1, with the traffic generators, SmartConnects and PS7. This is what runs on the board.
+- **Standalone (out-of-context):** this IP implemented by itself, with its neighbours modelled by I/O delays. This gives an Fmax that doesn't depend on the rest of the design.
 
-### This IP at 142.857 MHz
+The raw reports are in [`docs/reports/`](docs/reports). `scripts/impl_reports.tcl` produces the in-system set and `scripts/ooc_build.tcl` the standalone sweep.
+
+### This IP at 142.857 MHz (full system)
 
 | Resource | Used | Of device |
 |---|---|---|
-| Slice LUTs | **2,071** | 3.89 % |
-| – as logic | 1,701 | |
+| Slice LUTs | **2,082** | 3.91 % |
+| – as logic | 1,712 | |
 | – as distributed RAM (LUTRAM) | 370 | |
-| Flip-flops | **2,864** | 2.69 % |
+| Flip-flops | **2,906** | 2.73 % |
 | Block RAM | **0** | |
 | DSP | **0** | |
 | F7 / F8 muxes | 41 / 0 | |
-| Slices | 1,086 | 8.17 % |
-| Unique control sets | 99 | |
+| Slices | 1,066 | 8.02 % |
 
-### Timing at 142.857 MHz (7.000 ns)
+### Timing at 142.857 MHz (7.000 ns, full system)
 
 | Scope | Setup (worst / total negative slack) | Hold |
 |---|---|---|
-| Paths ending in this IP | **+0.100 ns** worst. All met | met |
-| Full system | **+0.001 ns** / 0.000 ns (0 of 82,553 endpoints failing) | +0.013 ns. All met |
+| Paths ending in this IP | **+0.029 ns** worst. All met | met |
+| Full system | **+0.024 ns** / 0.000 ns (no failing endpoints) | +0.015 ns. All met |
 
-- **Closed by enabling post-route physical optimisation** on top of Vivado's default implementation strategy (`set_property STEPS.POST_ROUTE_PHYS_OPT_DESIGN.IS_ENABLED true [get_runs impl_1]`). Without that step, the same netlist missed by −0.257 ns (TNS −1.039 ns, 10 endpoints), and every failure was inside Xilinx IP:
+- **Closed by enabling post-route physical optimisation** on top of Vivado's default implementation strategy (`set_property STEPS.POST_ROUTE_PHYS_OPT_DESIGN.IS_ENABLED true [get_runs impl_1]`). In the build before the section 5.5 change, the default flow without that step missed by −0.257 ns (TNS −1.039 ns, 10 endpoints), and every failure was inside Xilinx IP:
   - 8 inside the AXI Traffic Generators;
   - 2 on smartconnect_0's AXI4→AXI3 burst splitter going into the PS7 HP0 port.
 
   Post-route physical optimisation recovered that without any RTL or block-design change, and left this IP's own paths and utilization unchanged.
-- **There is no margin at the system level.** The tightest path, from smartconnect_0's burst splitter into PS7 `SAXIHP0AWSIZE`, has +0.001 ns, so a later change elsewhere in the design could tip it negative again. An AXI register slice in front of HP0 would give real margin (section 9).
-- Reports: [`4_pipelined_143mhz`](docs/reports/4_pipelined_143mhz) (default flow) and [`5_pipelined_143mhz_postroute_physopt`](docs/reports/5_pipelined_143mhz_postroute_physopt) (with post-route physical optimisation).
-- At 7 ns, a +0.100 ns worst slack means this IP's own logic would run at roughly 145 MHz in this placement.
+- **There is almost no margin at the system level.** The tightest path is still smartconnect_0's AXI4→AXI3 burst splitter into PS7 `SAXIHP0AWSIZE`: +0.024 ns now, +0.001 ns in the previous build. It is entirely inside Xilinx IP, so it moves with placement, and a later change elsewhere could tip it negative. An AXI register slice in front of HP0 would give real margin (section 9).
+- Reports: [`6_latency_fix_143mhz`](docs/reports/6_latency_fix_143mhz) (this build). The build before the section 5.5 change: [`4_pipelined_143mhz`](docs/reports/4_pipelined_143mhz) (default flow) and [`5_pipelined_143mhz_postroute_physopt`](docs/reports/5_pipelined_143mhz_postroute_physopt) (with post-route physical optimisation).
+- **The worst path into this IP is now +0.029 ns** (+0.100 ns before the section 5.5 change). It runs from the `ENABLE_MASK` register through the AW arbiter's grant, selects the winner's `AWLEN`, adds 1 and loads W steering's beat counter: 6 logic levels, 74 % of the delay in routing. The section 5.5 registers are not on it. The logic on it is unchanged, so this is a placement shift. In the previous build, the worst issue-path endpoint was the admission counters, at +0.114 ns.
+- The previous worst, the AXI-Lite register read, is now at +0.228 ns.
+- At 7 ns, +0.029 ns means roughly 143 MHz for this IP in this placement, so it sits right at the clock target.
+
+### Standalone (out-of-context) Fmax
+
+`scripts/ooc_build.tcl` synthesises and implements the IP on its own, once per clock period, with [`constraints/atm_ooc.xdc`](constraints/atm_ooc.xdc):
+- **Inputs** arrive 30 % of the period after the clock edge (2.1 ns at 7 ns), and **outputs** must be valid 30 % of the period before the next edge. The other 30 % on each side is left for the neighbouring IP.
+- Inputs change no earlier than 1.8 ns after the ideal clock edge. That approximates the neighbouring register's clock insertion delay (about 1.4 ns) plus its clock-to-output (about 0.4 ns). With 0 ns, every input path showed a fictitious −1.4 ns hold violation.
+- 0.1 ns of clock uncertainty is added on top of what Vivado models.
+
+| Period | Target | Setup slack (worst / total) | Hold slack (worst) | LUTs (LUTRAM) | Flip-flops |
+|---|---|---|---|---|---|
+| 8.0 ns | 125.0 MHz | +0.284 / 0 ns | +0.036 ns | 2,069 (370) | 2,906 |
+| **7.5 ns** | **133.3 MHz** | **+0.104 / 0 ns** | +0.057 ns | 2,073 (370) | 2,906 |
+| 7.0 ns | 142.9 MHz | −0.206 / −0.606 ns | +0.034 ns | 2,070 (370) | 2,907 |
+
+Raw results: [`docs/reports/ooc_sweep/`](docs/reports/ooc_sweep).
+
+**Standalone Fmax: 133.3 MHz.** An earlier sweep of the same design without the section 5.5 change continued to 6.0 ns: setup slack got steadily worse (−0.503 ns at 6.5 ns, −0.835 ns at 6.0 ns) and hold stayed clean.
+
+**What limits it is the response outputs, not the internal logic.**
+- At 7 ns, every failing path starts at the R or B slice's `RID`/`BID` register. It reads the scoreboard's owner table (LUTRAM) and drives the per-port `s_axi_in*_rvalid`/`bvalid` outputs: about 3.2 ns of logic, plus the 2.1 ns output budget.
+- The worst path that stays inside the IP has +0.417 ns at 7 ns (`ingress_enable_mask` → arbiter → wait-counter reset, 7 logic levels). The IP's internal logic alone would therefore run at roughly 150 MHz.
+- The AXI-Lite read path, the in-system worst, has +0.585 ns standalone.
+- In the full system, those response outputs drive the traffic generators directly and meet timing at 142.857 MHz. The standalone limit comes from reserving 30 % of the period for a neighbour that, in this system, needs less.
+- The obvious fix is to look up the owner on the bus-side `RID`/`BID` *before* the R/B slices, and carry the destination port in the slice payload. Every `s_axi_in*_rvalid`/`bvalid` would then come from a register through one decode gate (section 9).
+
+These path details come from the 7 ns report of the sweep before the section 5.5 change. That change only touches how the scoreboard tables are written, not the response lookup.
 
 ---
 
 ## 7. Verification status
 
-- **Original design (50 MHz):** a directed sanity testbench in Vivado's simulator (XSIM), plus on-hardware characterisation on the Zybo: 14 experiments, 140 data points and 15 self-checks, measuring latency, throughput, stall and admission effects.
-- **This revision:**
-  - The RTL is lint-clean in [`slang`](https://github.com/MikePopoloski/slang) with its undriven/unused-signal analysis enabled.
-  - The register slice was checked against a cycle-accurate model under 50 random-stall seeds: no lost, duplicated or reordered beats, and the payload held stable whenever `valid && !ready`.
-  - The pipelined design has **not yet** been re-run on hardware or through full-system simulation. That is the next step (section 9).
-- **Planned:** a UVM environment with:
-  - per-channel AXI4 agents;
-  - a transaction-level scoreboard;
-  - SystemVerilog assertions (SVA) for the AXI handshake rules, including the `VALID`-stability rule above;
-  - functional coverage of arbitration mode × aging × admission × burst length.
+**Original design (50 MHz):**
+- a directed sanity testbench in Vivado's simulator (XSIM);
+- on-hardware characterisation on the Zybo: 14 experiments, 140 data points and 15 self-checks, measuring latency, throughput, stall and admission effects.
+
+**This revision: 12 self-checking testbenches, 607 checks, all passing** in two simulators, XSIM (Vivado 2025.2) and Verilator 5.
+
+| Testbench | Checks | What it covers |
+|---|---|---|
+| `tb_axi_traffic_manager_top` | 86 | All three ports through the whole core, with a slave model behind `m_axi_out`. Routing of every response, AR stability while arbitration changes under backpressure, reordered responses, the read-latency counter against the measured bus latency, a response arriving one cycle after the AR handshake with a reused ID |
+| `tb_atm_ingress_port` | 45 | AR/AW capture and hold, W FIFO order, full and empty, simultaneous push and pop |
+| `tb_atm_ar_arbiter`, `tb_atm_aw_arbiter` | 45 each | Fixed priority, round robin, enable mask, aging boost exactly at threshold + 1 cycle |
+| `tb_atm_admission_ctrl` | 43 | Per-port outstanding counts, caps, simultaneous issue and completion |
+| `tb_atm_qos_mapper` | 18 | Pass-through and override per port |
+| `tb_atm_egress_mux` | 63 | Valid gating by grant, admission, global enable and W steering; payload and issue decode |
+| `tb_atm_wdata_steer` | 61 | W ownership, `WLAST` handling, 200 random bursts against a reference model |
+| `tb_atm_resp_scoreboard` | 60 | Routing by ID, several IDs in flight, backpressure, simultaneous R and B, latency sample |
+| `tb_atm_perf_counters` | 63 | Every counter, histogram bin edges, experiment window, clear |
+| `tb_atm_axil_csr` | 55 | Reset values, every control and status register, write clamping, one-cycle command pulses, unmapped and read-only addresses |
+| `tb_atm_reg_slice` | 23 | 1-cycle latency, skid fill/drain, registered `s_ready`, full throughput, 6,000 random beats against a reference queue |
+
+How the testbenches are built:
+- **Lint first.** The RTL is lint-clean in [`slang`](https://github.com/MikePopoloski/slang), with its undriven- and unused-signal analysis enabled.
+- **Race-free stimulus.** All drives and checks happen 1 ns after the clock edge or at mid-cycle. Handshake loops sample `READY` before the edge. The same tests therefore give the same answer in XSIM and Verilator, which schedule events differently.
+- **Assertions.** Concurrent SystemVerilog assertions on `m_axi_out` check the AXI rule that a valid request or write beat, and its payload, stays stable until accepted (AMBA AXI spec, section A3.2.1).
+- **Tests are shown to catch bugs.** Each new check was run against a deliberately broken RTL version and had to fail: a slice that doesn't hold its payload, a combinational `s_ready`, an unregistered aging compare, the old `WLAST` handling in W steering, and a scoreboard written one cycle too late.
+
+Running them: `scripts/run_xsim.sh` (Vivado's simulator) or `scripts/run_verilator.sh`. Each runs all 12, or the testbenches named as arguments, writes logs to `sim_out/`, and prints one result line per testbench.
+
+**Not yet done:**
+- the pipelined design has not been re-run on hardware (section 9);
+- a UVM environment with AXI4 agents, a transaction-level scoreboard and functional coverage of arbitration mode × aging × admission × burst length.
 
 ---
 
@@ -430,17 +489,21 @@ Every number below comes from Vivado 2025.2 after **place and route of the full 
 
 ## 9. Roadmap
 
-- [ ] Re-run the directed testbench and the hardware sweep on the pipelined design, at 142.857 MHz instead of 50 MHz.
-- [x] Close full-system timing at 142.857 MHz. Done by enabling post-route physical optimisation: WNS +0.001 ns.
+- [x] Close full-system timing at 142.857 MHz. Done by enabling post-route physical optimisation: WNS +0.024 ns in the current build.
+- [x] Update the directed testbenches for the pipelined design, make them race-free, and add tests for the register slice and AXI stability (section 7).
+- [x] Measure read latency from the egress handshake, so it equals the bus latency (section 5.5).
+- [x] Publish a standalone (out-of-context) Fmax sweep: 133.3 MHz (section 6).
+- [ ] Move the response owner lookup ahead of the R/B slices, so the per-port response outputs come from registers.
+- [ ] Pipeline the CSR read (registered address, two-cycle decode) to get margin on this IP's worst in-system path.
+- [ ] Build a UVM environment with AXI4 agents, SVA and functional coverage.
 - [ ] Add system-level margin. Options:
   - an AXI register slice in front of HP0;
   - moving the traffic generators onto a slower clock of their own.
-- [ ] Pipeline the CSR read (registered address, two-cycle decode) to get margin on this IP's worst path.
-- [ ] Publish a standalone (out-of-context) Fmax sweep alongside the in-system numbers (`scripts/ooc_build.tcl`).
-- [ ] Replace or reconfigure the traffic sources to get past the 7-outstanding limit, so admission caps can be tested across their full range.
-- [ ] Fix soft-reset counter underflow. Optionally remap IDs (prepend the source port) to remove the non-overlapping-ID requirement.
-- [ ] Build the UVM environment with SVA and coverage (section 7).
-- [ ] Tidy the block design and export it as a rebuildable Tcl script.
+- [ ] Re-run the hardware sweep on the pipelined design, at 142.857 MHz instead of 50 MHz. Replace or reconfigure the traffic sources to get past the 7-outstanding limit, so admission caps can be tested across their full range.
+- [ ] Fix soft-reset counter underflow, by draining in-flight transactions before the reset takes effect.
+- [ ] A software controller on the ARM core that adjusts caps, priorities, the enable mask and QoS through the CSR in real time, from the live counters.
+- [ ] Optionally remap IDs (prepend the source port) to remove the non-overlapping-ID requirement.
+- [ ] Tidy the block design.
 
 ---
 
@@ -448,8 +511,13 @@ Every number below comes from Vivado 2025.2 after **place and route of the full 
 
 ```
 rtl/           SystemVerilog source (atm_pkg.sv first in compile order)
+tb/            Self-checking testbenches, one per module plus the top level
 constraints/   atm_ooc.xdc: standalone (out-of-context) timing constraints
-scripts/       ooc_build.tcl (standalone synth/impl sweep), atm_bd.tcl (block design, 142.857 MHz)
+scripts/       atm_bd.tcl         block design, 142.857 MHz
+               impl_reports.tcl   post-implementation report set + summary
+               ooc_build.tcl      standalone synth/impl sweep
+               run_xsim.sh        testbenches in Vivado's simulator
+               run_verilator.sh   testbenches in Verilator
 ip_repo/       Vivado IP-packaged version of the core (atm_top_wrapper)
 docs/reports/  Vivado reports for every build quoted in this README
 ```
@@ -477,6 +545,11 @@ docs/reports/  Vivado reports for every build quoted in this README
 3. In the Tcl console, run `source scripts/atm_bd.tcl` to rebuild the block design.
 4. Generate the HDL wrapper. Before implementation, enable post-route physical optimisation (`set_property STEPS.POST_ROUTE_PHYS_OPT_DESIGN.IS_ENABLED true [get_runs impl_1]`), which
    the full system needs to close at 142.857 MHz. Then run synthesis and implementation.
+5. In the Tcl console, run `source scripts/impl_reports.tcl`. It writes the report set and a `summary.txt` with the headline numbers. It also warns if the run is out of date, or if the netlist doesn't contain the current RTL.
+
+**Standalone Fmax sweep:** `vivado -mode batch -source scripts/ooc_build.tcl -tclargs 8.0 7.5 7.0` (periods in ns). Results go to `build/ooc_summary.csv`, with full reports per period in `build/ooc_<period>ns/`.
+
+**Simulation:** `./scripts/run_xsim.sh` with Vivado's settings sourced, or `./scripts/run_verilator.sh`.
 
 When changing `FCLK_CLK0`:
 - In the IP Packager, set the `aclk` interface's `FREQ_HZ` to the **exact** frequency the PS reports, then repackage.

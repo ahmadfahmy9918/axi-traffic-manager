@@ -1,0 +1,9 @@
+run              impl_1   status: phys_opt_design (Post-Route) Complete!   needs_refresh: 0
+design state     
+atm cell         atm_system_i/axi_traffic_manager_0
+clock            clk_fpga_0, 7.000 ns (142.857 MHz)
+
+system timing    WNS +0.024 ns   TNS 0.000 ns   WHS +0.015 ns   THS 0.000 ns
+atm setup slack  into IP +0.029 ns   excl. perf counters +0.029 ns   through boundary +0.228 ns
+atm utilization  LUT 2082 (LUTRAM 370)   FF 2906   F7 41   slices 1066   BRAM tiles 0   DSP 0
+option B regs    present (2 cells)

@@ -19,6 +19,14 @@
 #   gets (1 - 2*ATM_IO_FRAC)*T. That is deliberate: it is how the in-context
 #   cross-IP paths will look, and it surfaces them in OOC runs.
 #
+# Hold (min) model for inputs
+#   The neighbouring register sits on the same BUFG clock tree, so its data
+#   reaches our pins one clock-insertion delay plus clock-to-out after the ideal
+#   edge -- not at 0 ns. ATM_IN_MIN_NS approximates that (BUFG insertion
+#   ~1.4 ns + FDRE clock-to-out ~0.4 ns on this device). With -min 0 every
+#   input-to-register path showed a fictitious ~-1.4 ns hold violation, and the
+#   router's attempts to fix them (adding delay) also distorted setup results.
+#
 # The build script rewrites ONLY the "set ATM_PERIOD_NS" line to sweep Fmax.
 ################################################################################
 
@@ -26,6 +34,7 @@
 set ATM_PERIOD_NS 7.000
 set ATM_IO_FRAC   0.30
 set ATM_UNC_NS    0.100
+set ATM_IN_MIN_NS 1.800
 
 set ATM_IO_DLY [expr {$ATM_PERIOD_NS * $ATM_IO_FRAC}]
 
@@ -42,7 +51,7 @@ set_clock_uncertainty -setup $ATM_UNC_NS [get_clocks aclk]
 # ---- AXI interface inputs ----------------------------------------------------
 set_input_delay -clock aclk -max $ATM_IO_DLY \
     [get_ports -filter {DIRECTION == IN} {s_axi_in*_* m_axi_out_* s_axil_ctrl_*}]
-set_input_delay -clock aclk -min 0.000 \
+set_input_delay -clock aclk -min $ATM_IN_MIN_NS \
     [get_ports -filter {DIRECTION == IN} {s_axi_in*_* m_axi_out_* s_axil_ctrl_*}]
 
 # ---- AXI interface outputs ---------------------------------------------------
